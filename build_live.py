@@ -107,7 +107,7 @@ for n, pid, author, date, kind, body, tags in IG:
         'source': 'live-sync-2026-12-11',
         'platform': 'instagram',
         'url': 'https://www.instagram.com/p/%s/' % pid,
-        'author': ('@' + author) if author and not author.startswith('@') else author,
+        'author': author,
         'title': title,
         'body': body,
         'savedAt': '',
@@ -118,7 +118,7 @@ for n, pid, author, date, kind, body, tags in IG:
 
 items = threads + insta
 doc = {
-    'version': 'live-sync-2026-12-11',
+    'version': 'live-sync-2026-12-11.1',
     'generatedAt': '2026-12-11T02:40:00+09:00',
     'source': 'threads.com/saved + instagram.com/newrangx/saved/all-posts (2026-12-11 02:10~02:35 KST)',
     'counts': {'threads': len(threads), 'instagram': len(insta), 'total': len(items)},

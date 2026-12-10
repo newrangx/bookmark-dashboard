@@ -729,9 +729,13 @@
         if (!pref.syncedVersions || typeof pref.syncedVersions !== "object") pref.syncedVersions = {};
         if (pref.syncedVersions[version]) return null;
         var rows = (data && Array.isArray(data.items)) ? data.items : [];
-        var added = 0;
+        var added = 0, updated = 0;
         rows.slice().reverse().forEach(function (r) {
           if (!r || !r.url) return;
+          var key = normalizeUrl(r.url);
+          var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
+          /* 사용자가 직접 담았거나 직접 고친 항목은 건드리지 않습니다. */
+          if (dup && dup.source !== LIVE_SYNC_SOURCE) return;
           var res = addItem({
             url: r.url,
             platform: r.platform,
@@ -741,13 +745,15 @@
             tags: r.tags || [],
             createdAt: r.createdAt || null,
             source: LIVE_SYNC_SOURCE
-          }, { silent: true });
-          if (res.ok) added++;
+          }, { silent: true, update: !!dup });
+          if (res.ok) { if (res.updated) updated++; else added++; }
         });
         pref.syncedVersions[version] = new Date().toISOString();
         savePref(); save(); render();
-        if (added && showToast) toast("최신 북마크 " + added + "건을 보드에 반영했습니다");
-        return { added: added };
+        if ((added || updated) && showToast) {
+          toast("최신 북마크 " + (added + updated) + "건을 보드에 반영했습니다");
+        }
+        return { added: added, updated: updated };
       })
       .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
   }
