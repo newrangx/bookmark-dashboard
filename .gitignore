@@ -3,3 +3,4 @@ preview/
 .DS_Store
 data/_imgmap*.txt
 data/_all.txt
+data/_ig-dates.json

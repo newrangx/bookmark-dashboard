@@ -22,7 +22,17 @@ TH_TAGS = {
  'DZkUOFeiA8V': ['마케팅·비즈니스', '툴 튜토리얼'],
 }
 
-import os
+import os, datetime
+AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+def derive_date(code):
+    n = 0
+    for ch in code:
+        n = n * 64 + AB.index(ch)
+    ts = (n >> 23) + 1314220021721
+    return datetime.datetime.fromtimestamp(ts / 1000, datetime.UTC).strftime('%Y-%m-%d')
+
+CUTOFF = '2025-12-11'  # 최근 1년 이내 글만
+
 def thumb(pid):
     p = 'thumbs/%s.jpg' % pid
     return p if os.path.exists(p) else ''
@@ -117,18 +127,24 @@ for n, pid, author, date, kind, body, tags in IG:
         'title': title,
         'body': body,
         'savedAt': '',
-        'createdAt': (date + 'T00:00:00Z') if date else None,
+        'createdAt': ((date or derive_date(pid)) + 'T00:00:00Z'),
         'image': thumb(pid),
         'tags': tags,
         'order': n,
     })
 
 items = threads + insta
+before = len(items)
+items = [i for i in items if i.get('createdAt') and i['createdAt'][:10] >= CUTOFF]
+dropped = before - len(items)
 doc = {
-    'version': 'live-sync-2026-12-11.2',
+    'version': 'live-sync-2026-12-11.3',
     'generatedAt': '2026-12-11T02:40:00+09:00',
     'source': 'threads.com/saved + instagram.com/newrangx/saved/all-posts (2026-12-11 02:10~02:35 KST)',
-    'counts': {'threads': len(threads), 'instagram': len(insta), 'total': len(items)},
+    'cutoff': CUTOFF,
+    'counts': {'threads': sum(1 for i in items if i['platform']=='threads'),
+               'instagram': sum(1 for i in items if i['platform']=='instagram'),
+               'total': len(items)},
     'items': items,
 }
 for it in items:
@@ -137,7 +153,7 @@ for it in items:
 with open('data/latest-bookmarks.json', 'w', encoding='utf-8') as f:
     json.dump(doc, f, ensure_ascii=False, indent=1)
 
-print('threads', len(threads), 'insta', len(insta), 'total', len(items))
+print('threads', len(threads), 'insta', len(insta), 'total', len(items), 'dropped(old/undated)', dropped)
 urls = [i['url'] for i in items]
 print('dup urls:', len(urls) - len(set(urls)))
 print('no title:', sum(1 for i in items if not i['title']))

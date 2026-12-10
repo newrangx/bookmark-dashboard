@@ -7,7 +7,7 @@
   var PAGE = 30;
   var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
   var LEGACY_SEED_SOURCE = "instagram-2026-11-22"; /* 11/22 노션에서 넘어온 옛 시드 표식 */
-  var LIVE_SYNC_SOURCE = "live-sync-2026-12-11.2"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
+  var LIVE_SYNC_SOURCE = "live-sync-2026-12-11.3"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
   /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
   var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
 
@@ -735,12 +735,19 @@
         if (pref.syncedVersions[version]) return null;
         var rows = (data && Array.isArray(data.items)) ? data.items : [];
         var added = 0, updated = 0;
+        var cutoff = Date.parse((data && data.cutoff) || "2025-12-11T00:00:00Z");
         rows.slice().reverse().forEach(function (r) {
           if (!r || !r.url) return;
+          /* 최근 1년 이내 글만 보드에 올립니다. */
+          if (r.createdAt && Date.parse(r.createdAt) && Date.parse(r.createdAt) < cutoff) return;
           var key = normalizeUrl(r.url);
           var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
-          /* 사용자가 직접 담았거나 직접 고친 항목은 건드리지 않습니다. */
-          if (dup && dup.source !== LIVE_SYNC_SOURCE) return;
+          /* 사용자가 직접 담은 항목은 건드리지 않고, 이 수집기가 넣은 항목만 갱신합니다. */
+          if (dup && String(dup.source || "").indexOf("live-sync-") !== 0) return;
+          if (dup) {
+            if (r.createdAt && dup.createdAt !== r.createdAt) dup.createdAt = r.createdAt;
+            if (r.image && dup.thumb !== r.image) dup.thumb = r.image;
+          }
           var res = addItem({
             url: r.url,
             platform: r.platform,
