@@ -7,6 +7,7 @@
   var PAGE = 30;
   var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
   var LEGACY_SEED_SOURCE = "instagram-2026-11-22"; /* 11/22 노션에서 넘어온 옛 시드 표식 */
+  var LIVE_SYNC_SOURCE = "live-sync-2026-12-11"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -88,7 +89,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  var pref = { theme: "system", seeded: false, legacySeedPurged: false };
+  var pref = { theme: "system", seeded: false, legacySeedPurged: false, syncedVersions: {} };
   try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(LS_PREF) || "{}")); } catch (e) {}
 
   /* ---------------- url helpers ---------------- */
@@ -717,6 +718,40 @@
       });
   }
 
+  /* ---------------- live sync ---------------- */
+  /* data/latest-bookmarks.json 의 version 이 새로우면 한 번만 보드에 병합합니다.
+     이미 보드에 있는 링크(사용자가 담았거나 이전에 병합된 항목)는 건드리지 않습니다. */
+  function syncLive(showToast) {
+    return fetch("data/latest-bookmarks.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("sync " + r.status); return r.json(); })
+      .then(function (data) {
+        var version = (data && data.version) || LIVE_SYNC_SOURCE;
+        if (!pref.syncedVersions || typeof pref.syncedVersions !== "object") pref.syncedVersions = {};
+        if (pref.syncedVersions[version]) return null;
+        var rows = (data && Array.isArray(data.items)) ? data.items : [];
+        var added = 0;
+        rows.slice().reverse().forEach(function (r) {
+          if (!r || !r.url) return;
+          var res = addItem({
+            url: r.url,
+            platform: r.platform,
+            author: r.author || "",
+            title: r.title || "",
+            body: r.body || "",
+            tags: r.tags || [],
+            createdAt: r.createdAt || null,
+            source: LIVE_SYNC_SOURCE
+          }, { silent: true });
+          if (res.ok) added++;
+        });
+        pref.syncedVersions[version] = new Date().toISOString();
+        savePref(); save(); render();
+        if (added && showToast) toast("최신 북마크 " + added + "건을 보드에 반영했습니다");
+        return { added: added };
+      })
+      .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
+  }
+
   /* ---------------- import ---------------- */
   function parseAny(text, name) {
     var trimmed = String(text || "").trim();
@@ -1127,6 +1162,7 @@
     bind();
     setupMore();
     render();
+    syncLive(true);
     handleParams();
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {
