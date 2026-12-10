@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="assets/app.css?v=5">
+<link rel="stylesheet" href="assets/app.css?v=6">
 </head>
 <body>
 
@@ -173,12 +173,8 @@
       <button class="btn sm" id="importBtn2" type="button">파일 선택</button>
     </div>
     <div class="row-between">
-      <div><div class="lbl">기존 인스타 북마크 다시 채우기</div><div class="desc">2026-11-22 정리한 470건에서 지금 없는 것만 추가</div></div>
-      <button class="btn sm" id="reseedBtn" type="button">채우기</button>
-    </div>
-    <div class="row-between">
-      <div><div class="lbl danger">전체 비우기</div><div class="desc">이 브라우저의 목록을 모두 지웁니다</div></div>
-      <button class="btn sm danger" id="clearBtn" type="button">비우기</button>
+      <div><div class="lbl danger">데이터 초기화 (전체 비우기)</div><div class="desc">이 브라우저의 북마크를 모두 지웁니다 · 옛 시드도 함께 사라지고, 직후 8초 안에는 되돌릴 수 있습니다</div></div>
+      <button class="btn sm danger" id="clearBtn" type="button">초기화</button>
     </div>
 
     <h3>인스타그램 저장 목록 가져오기</h3>
@@ -218,6 +214,6 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="assets/app.js?v=5"></script>
+<script src="assets/app.js?v=6"></script>
 </body>
 </html>

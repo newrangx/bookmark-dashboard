@@ -6,6 +6,7 @@
   var LS_PREF = "bmhub.v1.pref";
   var PAGE = 30;
   var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
+  var LEGACY_SEED_SOURCE = "instagram-2026-11-22"; /* 11/22 노션에서 넘어온 옛 시드 표식 */
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -58,6 +59,19 @@
       state.items = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(state.items)) state.items = [];
     } catch (e) { state.items = []; }
+    migrateLegacySeed();
+  }
+
+  /* 11/22 노션에서 가져온 옛 시드(470건)는 자동으로 올리지 않습니다.
+     이미 브라우저에 저장돼 있던 옛 시드만 한 번 걷어내고, 사용자가 직접 담은 항목은 그대로 둡니다. */
+  function migrateLegacySeed() {
+    if (pref.legacySeedPurged) return;
+    var before = state.items.length;
+    state.items = state.items.filter(function (x) { return x.source !== LEGACY_SEED_SOURCE; });
+    pref.legacySeedPurged = true;
+    pref.seeded = true; /* 옛 자동 적재가 다시 돌지 않도록 */
+    savePref();
+    if (state.items.length !== before) save();
   }
   function save() {
     try {
@@ -74,7 +88,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  var pref = { theme: "system", seeded: false };
+  var pref = { theme: "system", seeded: false, legacySeedPurged: false };
   try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(LS_PREF) || "{}")); } catch (e) {}
 
   /* ---------------- url helpers ---------------- */
@@ -497,10 +511,7 @@
         empty.textContent = "";
         var wrap = el("div", null);
         wrap.appendChild(el("div", null, "아직 담긴 북마크가 없습니다."));
-        var b = el("button", "btn sm", "기존 인스타 북마크 470건 불러오기");
-        b.type = "button"; b.style.marginTop = "12px";
-        b.addEventListener("click", function () { seed(true); });
-        wrap.appendChild(b);
+        wrap.appendChild(el("div", null, "위의 ‘빠른 추가’에 주소를 붙여넣거나 북마크렛·공유로 하나씩 담아 보세요."));
         empty.appendChild(wrap);
       } else {
         empty.textContent = "이 조건에 맞는 북마크가 없습니다. 필터를 초기화해 보세요.";
@@ -677,6 +688,7 @@
   }
 
   /* ---------------- seeding ---------------- */
+  /* 옛 시드(2026-11-22 정리분) 적재기는 화면에서 내렸습니다. 데이터 파일은 data/seed-instagram.json에 그대로 보존. */
   function seed(showToast) {
     fetch("data/seed-instagram.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("seed " + r.status); return r.json(); })
@@ -994,11 +1006,14 @@
       copyText($("bmCode").textContent, "북마크렛 코드를 복사했습니다");
     });
     $("settingsBtn").addEventListener("click", function () { openDlg($("settingsDlg")); });
-    $("reseedBtn").addEventListener("click", function () { seed(true); });
     $("clearBtn").addEventListener("click", function () {
-      if (!confirm("이 브라우저의 북마크 " + state.items.length + "건을 모두 지웁니다. 백업하지 않았다면 되돌릴 수 없습니다.")) return;
+      if (!confirm("이 브라우저의 북마크 " + state.items.length + "건을 모두 지웁니다.\n백업하지 않았다면 되돌릴 수 없습니다. 계속할까요?")) return;
       var backup = state.items.slice();
-      state.items = []; save(); render();
+      state.items = [];
+      state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+      $("search").value = ""; $("sortSel").value = "new";
+      save(); render();
+      $("settingsDlg").close();
       toast("모두 비웠습니다", function () { state.items = backup; save(); render(); }, 8000);
     });
 
@@ -1112,7 +1127,6 @@
     bind();
     setupMore();
     render();
-    if (!state.items.length && !pref.seeded) seed(false);
     handleParams();
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {
