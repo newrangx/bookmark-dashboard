@@ -129,12 +129,29 @@
     return "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
 
+  /* 본문 첫 줄이 제목과 같으면 카드에서 두 번 보이지 않도록 떼어냅니다. */
+  function stripLeadingTitle(body, title) {
+    if (!body || !title || title === "제목 없음") return body;
+    var lines = body.split(/\r?\n/);
+    var idx = 0;
+    while (idx < lines.length && !lines[idx].trim()) idx++;
+    if (idx >= lines.length) return body;
+    var first = lines[idx].trim().replace(/\s+/g, " ");
+    var t = title.trim().replace(/\s+/g, " ").replace(/…$/, "");
+    if (!t) return body;
+    if (first === t || first.indexOf(t) === 0 || t.indexOf(first) === 0 && first.length > 10) {
+      return lines.slice(idx + 1).join("\n").trim();
+    }
+    return body;
+  }
+
   /* ---------------- data ---------------- */
   function makeItem(o) {
     var url = cleanUrl(o.url);
     var platform = o.platform || detectPlatform(url);
     var body = String(o.body || "").trim();
     var title = String(o.title || "").trim() || firstLine(body) || "제목 없음";
+    body = stripLeadingTitle(body, title);
     var tags = (o.tags || []).filter(Boolean).map(String);
     return {
       id: o.id || uid(),
@@ -250,7 +267,7 @@
       top.appendChild(dot);
       top.appendChild(el("span", "tile-name", d.label));
       var num = el("div", "tile-num", String(un));
-      var sub = el("div", "tile-sub", "전체 " + list.length + " · 안 읽음");
+      var sub = el("div", "tile-sub", "전체 " + list.length);
       b.appendChild(top); b.appendChild(num); b.appendChild(sub);
       b.addEventListener("click", function () {
         state.view.platform = state.view.platform === d.key ? "all" : d.key;
