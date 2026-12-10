@@ -5,6 +5,7 @@
   var LS_ITEMS = "bmhub.v1.items";
   var LS_PREF = "bmhub.v1.pref";
   var PAGE = 30;
+  var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -475,18 +476,22 @@
     }, 6000);
   }
 
+  /* ---------------- 더 보기 (스크롤 자동 펼침) ---------------- */
+  var feedList = [];        /* 지금 조건으로 걸러 정렬한 전체 목록 */
+  var renderedCount = 0;    /* 화면에 붙인 카드 수 */
+  var moreLoading = false;
+  var hasIO = typeof window.IntersectionObserver === "function";
+
   function renderFeed() {
     var host = $("feed");
     host.innerHTML = "";
-    var list = sorted(state.items.filter(matches));
-    $("feedCount").textContent = list.length ? list.length + "건" : "";
-    var slice = list.slice(0, state.view.limit);
-    var frag = document.createDocumentFragment();
-    slice.forEach(function (it) { frag.appendChild(card(it)); });
-    host.appendChild(frag);
+    feedList = sorted(state.items.filter(matches));
+    renderedCount = 0;
+    $("feedCount").textContent = feedList.length ? feedList.length + "건" : "";
+    appendCards(Math.min(state.view.limit, feedList.length));
 
     var empty = $("feedEmpty");
-    if (!list.length) {
+    if (!feedList.length) {
       empty.hidden = false;
       if (!state.items.length) {
         empty.textContent = "";
@@ -504,8 +509,82 @@
       empty.hidden = true;
     }
 
-    $("moreWrap").hidden = list.length <= state.view.limit;
-    $("moreBtn").textContent = "더 보기 (" + Math.max(0, list.length - state.view.limit) + ")";
+    syncMore();
+  }
+
+  /* 다음 카드 묶음을 기존 목록 뒤에 덧붙입니다(이미 펼친 카드는 다시 그리지 않음). */
+  function appendCards(upto) {
+    if (upto <= renderedCount) return;
+    var frag = document.createDocumentFragment();
+    for (var i = renderedCount; i < upto; i++) frag.appendChild(card(feedList[i]));
+    $("feed").appendChild(frag);
+    renderedCount = upto;
+  }
+
+  /* 남은 항목에 따라 하단 센티넬과 버튼 표시를 맞춥니다. */
+  function syncMore() {
+    var wrap = $("moreWrap");
+    var btn = $("moreBtn");
+    var remaining = Math.max(0, feedList.length - renderedCount);
+    if (!remaining) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    if (hasIO) {
+      /* 자동으로 이어지므로 버튼은 감추고 센티넬 자리만 남깁니다. */
+      btn.hidden = true;
+    } else {
+      btn.hidden = false;
+      btn.textContent = "더 보기 (" + remaining + ")";
+    }
+  }
+
+  function sentinelNear() {
+    var wrap = $("moreWrap");
+    if (!wrap || wrap.hidden) return false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    return wrap.getBoundingClientRect().top <= vh + PRELOAD_MARGIN;
+  }
+
+  function loadMore() {
+    if (moreLoading) return;
+    if (renderedCount >= feedList.length) { syncMore(); return; }
+    moreLoading = true;
+    try {
+      state.view.limit += PAGE;
+      appendCards(Math.min(state.view.limit, feedList.length));
+    } finally {
+      moreLoading = false;
+    }
+    syncMore();
+    /* 한 묶음을 붙인 뒤에도 센티넬이 아직 화면 가까이에 있으면(큰 화면 등) 계속 잇습니다. */
+    if (renderedCount < feedList.length && sentinelNear()) {
+      requestAnimationFrame(loadMore);
+    }
+  }
+
+  function setupMore() {
+    var wrap = $("moreWrap");
+    if (!wrap) return;
+    if (hasIO) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { loadMore(); return; }
+        }
+      }, { root: null, rootMargin: "0px 0px " + PRELOAD_MARGIN + "px 0px", threshold: 0 });
+      io.observe(wrap);
+      /* 관찰자가 놓친 경우를 대비한 보조 확인(스크롤·화면 크기 변경 시). */
+      var ticking = false;
+      var check = function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          if (sentinelNear()) loadMore();
+        });
+      };
+      window.addEventListener("scroll", check, { passive: true });
+      window.addEventListener("resize", check);
+    }
+    syncMore();
   }
 
   function renderRail() {
@@ -876,9 +955,7 @@
       $("search").value = ""; $("sortSel").value = "new";
       render();
     });
-    $("moreBtn").addEventListener("click", function () {
-      state.view.limit += PAGE; renderFeed();
-    });
+    $("moreBtn").addEventListener("click", loadMore);
     $("shuffleBtn").addEventListener("click", function () {
       state.todayId = null; renderToday();
     });
@@ -1033,6 +1110,7 @@
     load();
     applyTheme();
     bind();
+    setupMore();
     render();
     if (!state.items.length && !pref.seeded) seed(false);
     handleParams();
