@@ -1,6 +1,6 @@
 /* 오프라인에서도 열리도록 최소 캐시. 네트워크 우선, 실패 시 캐시. */
-var CACHE = "bmhub-v1";
-var CORE = ["./", "./index.html", "./assets/app.css", "./assets/app.js", "./manifest.json", "./icons/icon-192.png"];
+var CACHE = "bmhub-v3";
+var CORE = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
@@ -16,7 +16,7 @@ self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: "no-store" }).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return res;
