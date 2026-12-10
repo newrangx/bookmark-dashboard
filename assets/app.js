@@ -10,6 +10,7 @@
   var LIVE_SYNC_SOURCE = "live-sync-2026-12-11.3"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
   /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
   var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
+  var TG_SYNC_SOURCE = "telegram-sync-2026-12-11"; /* 텔레그램 '저장한 메시지'에서 모은 글·링크 */
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -21,6 +22,7 @@
     instagram: { label: "Instagram", short: "IG", color: "var(--badge-ig)" },
     threads: { label: "Threads", short: "TH", color: "var(--badge-th)" },
     x: { label: "X", short: "X", color: "var(--badge-x)" },
+    telegram: { label: "Telegram", short: "TG", color: "var(--badge-tg)" },
     other: { label: "기타", short: "＋", color: "var(--badge-other)" }
   };
 
@@ -105,6 +107,7 @@
     if (/threads\.(net|com)\/@[^/]+\/post\//.test(u)) return "threads";
     if (/(x\.com|twitter\.com)\/[a-z0-9_]+\/status\//.test(u)) return "x";
     if (/instagr\.am\//.test(u)) return "instagram";
+    if (/t\.me\//.test(u)) return "telegram";
     return "other";
   }
   function normalizeUrl(url) {
@@ -194,9 +197,10 @@
   function addItem(o, opts) {
     opts = opts || {};
     var item = makeItem(o);
-    if (!item.url) return { ok: false, reason: "주소가 없습니다" };
-    var key = normalizeUrl(item.url);
-    var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
+    if (!item.url && !opts.allowEmpty) return { ok: false, reason: "주소가 없습니다" };
+    /* 링크 없는 메모(텔레그램 저장 메모)는 id 를 키로 씁니다. */
+    var key = item.url ? normalizeUrl(item.url) : ("memo:" + item.id);
+    var dup = state.items.find(function (x) { return (x.url ? normalizeUrl(x.url) : ("memo:" + x.id)) === key; });
     if (dup) {
       if (opts.update) {
         if (item.body) dup.body = item.body;
@@ -274,9 +278,10 @@
       { key: "all", label: "전체", color: "var(--accent)" },
       { key: "instagram", label: "인스타", color: PLATFORM.instagram.color },
       { key: "threads", label: "스레드", color: PLATFORM.threads.color },
-      { key: "x", label: "X", color: PLATFORM.x.color }
+      { key: "x", label: "X", color: PLATFORM.x.color },
+      { key: "telegram", label: "텔레그램", color: PLATFORM.telegram.color }
     ];
-    // 전체 타일 + 3개 플랫폼 = 4칸이므로, 전체는 별도 컨트롤로 두고 3개만 노출
+    // 전체 타일은 별도 컨트롤로 두고, 수집한 플랫폼만 노출
     defs.slice(1).forEach(function (d) {
       var list = state.items.filter(function (x) { return x.platform === d.key; });
       var un = list.filter(function (x) { return x.status === "unread"; }).length;
@@ -448,12 +453,14 @@
       save(); render();
       toast(item.status === "archived" ? "보관함으로 옮겼습니다" : "보관함에서 꺼냈습니다");
     }, ""));
-    var ext = el("a", "tool", null);
-    ext.href = item.url; ext.target = "_blank"; ext.rel = "noopener noreferrer";
-    ext.title = "원문 열기"; ext.setAttribute("aria-label", "원문 열기");
-    ext.appendChild(icon(SVG.ext));
-    ext.addEventListener("click", function () { markRead(item, true); });
-    tools.appendChild(ext);
+    if (item.url) {
+      var ext = el("a", "tool", null);
+      ext.href = item.url; ext.target = "_blank"; ext.rel = "noopener noreferrer";
+      ext.title = "원문 열기"; ext.setAttribute("aria-label", "원문 열기");
+      ext.appendChild(icon(SVG.ext));
+      ext.addEventListener("click", function () { markRead(item, true); });
+      tools.appendChild(ext);
+    }
     tools.appendChild(toolBtn(SVG.trash, "보드에서 해제 (원본 저장은 유지)", false, function () {
       removeItem(item);
     }, "remove"));
@@ -767,6 +774,41 @@
           toast("최신 북마크 " + (added + updated) + "건을 보드에 반영했습니다");
         }
         return { added: added, updated: updated };
+      })
+      .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
+  }
+
+  /* ---------------- telegram sync ---------------- */
+  /* data/telegram-bookmarks.json 을 버전당 한 번만 보드에 병합합니다.
+     텔레그램 '저장한 메시지'에서 모은 글·링크라 링크가 없는 메모도 있습니다. */
+  function syncTelegram(showToast) {
+    return fetch("data/telegram-bookmarks.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("tg " + r.status); return r.json(); })
+      .then(function (data) {
+        var version = (data && data.version) || TG_SYNC_SOURCE;
+        if (!pref.syncedVersions || typeof pref.syncedVersions !== "object") pref.syncedVersions = {};
+        if (pref.syncedVersions[version]) return null;
+        var rows = (data && Array.isArray(data.items)) ? data.items : [];
+        var added = 0;
+        rows.slice().reverse().forEach(function (r) {
+          if (!r) return;
+          var res = addItem({
+            id: r.url ? "" : "tg" + (r.mid || r.title || ""),
+            url: r.url || "",
+            platform: "telegram",
+            author: r.author || "내 저장글",
+            title: r.title || "",
+            body: r.body || "",
+            tags: r.tags || [],
+            createdAt: r.createdAt || null,
+            source: TG_SYNC_SOURCE
+          }, { silent: true, allowEmpty: true });
+          if (res.ok) added++;
+        });
+        pref.syncedVersions[version] = new Date().toISOString();
+        savePref(); save(); render();
+        if (added && showToast) toast("텔레그램 저장 메시지 " + added + "건을 보드에 담았습니다");
+        return { added: added };
       })
       .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
   }
@@ -1186,6 +1228,7 @@
     setupMore();
     render();
     syncLive(true);
+    syncTelegram(true);
     handleParams();
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {

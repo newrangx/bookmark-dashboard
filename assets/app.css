@@ -18,6 +18,7 @@
   --badge-ig:#E1306C;
   --badge-th:#101010;
   --badge-x:#0F1419;
+  --badge-tg:#229ED9;
   --badge-other:#6B7684;
   --fav:#F59E0B;
   --danger:#F04452;
@@ -48,6 +49,7 @@
   --badge-ig:#FF4D88;
   --badge-th:#E5E8EB;
   --badge-x:#E5E8EB;
+  --badge-tg:#4FB8E8;
   --badge-other:#8B95A1;
   --fav:#FBBF24;
   --danger:#FF6B6B;
@@ -159,7 +161,7 @@ a{color:inherit;text-decoration:none}
 .empty{padding:24px 0;text-align:center;color:var(--text-tertiary);font-size:13px;line-height:20px}
 
 /* ---------- platform tiles ---------- */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
 .tile{
   border:1px solid var(--border-hairline);border-radius:12px;padding:12px 10px;text-align:left;
   background:var(--bg-surface);transition:background .12s,border-color .12s;
@@ -211,6 +213,7 @@ a{color:inherit;text-decoration:none}
 .badge.instagram{background:var(--badge-ig)}
 .badge.threads{background:var(--badge-th)}
 .badge.x{background:var(--badge-x)}
+.badge.telegram{background:var(--badge-tg)}
 [data-theme="dark"] .badge.threads,[data-theme="dark"] .badge.x{color:#101214}
 .badge.other{background:var(--badge-other)}
 .card-head .who{font-size:12px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
