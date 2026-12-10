@@ -1,7 +1,7 @@
 import json, datetime, re
 
 # ---- Threads (16) : 수집 원본 ----
-raw = json.load(open('data/_raw-threads-2026-12-11.json', encoding='utf-8'))
+raw = json.load(open('data/threads-saved-2026-12-11.json', encoding='utf-8'))
 
 TH_TAGS = {
  'DgxImgTkkrm': ['AI·테크·앱', '툴 튜토리얼'],
@@ -22,6 +22,11 @@ TH_TAGS = {
  'DZkUOFeiA8V': ['마케팅·비즈니스', '툴 튜토리얼'],
 }
 
+import os
+def thumb(pid):
+    p = 'thumbs/%s.jpg' % pid
+    return p if os.path.exists(p) else ''
+
 def first_line(b, n=90):
     s = (b or '').strip().split('\n')[0]
     s = re.sub(r'\s+', ' ', s).strip()
@@ -40,6 +45,7 @@ for r in raw:
         'body': body,
         'savedAt': r['r'],
         'createdAt': r['d'],
+        'image': thumb(pid),
         'tags': TH_TAGS.get(pid, ['AI·테크·앱']),
     })
 
@@ -112,13 +118,14 @@ for n, pid, author, date, kind, body, tags in IG:
         'body': body,
         'savedAt': '',
         'createdAt': (date + 'T00:00:00Z') if date else None,
+        'image': thumb(pid),
         'tags': tags,
         'order': n,
     })
 
 items = threads + insta
 doc = {
-    'version': 'live-sync-2026-12-11.1',
+    'version': 'live-sync-2026-12-11.2',
     'generatedAt': '2026-12-11T02:40:00+09:00',
     'source': 'threads.com/saved + instagram.com/newrangx/saved/all-posts (2026-12-11 02:10~02:35 KST)',
     'counts': {'threads': len(threads), 'instagram': len(insta), 'total': len(items)},

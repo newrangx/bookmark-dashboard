@@ -7,7 +7,9 @@
   var PAGE = 30;
   var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
   var LEGACY_SEED_SOURCE = "instagram-2026-11-22"; /* 11/22 노션에서 넘어온 옛 시드 표식 */
-  var LIVE_SYNC_SOURCE = "live-sync-2026-12-11"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
+  var LIVE_SYNC_SOURCE = "live-sync-2026-12-11.2"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
+  /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
+  var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -66,6 +68,10 @@
   /* 11/22 노션에서 가져온 옛 시드(470건)는 자동으로 올리지 않습니다.
      이미 브라우저에 저장돼 있던 옛 시드만 한 번 걷어내고, 사용자가 직접 담은 항목은 그대로 둡니다. */
   function migrateLegacySeed() {
+    /* 이전 버전 수집본(스레드 추천 피드 혼입)은 한 번 걷어냅니다. 사용자가 직접 담은 항목은 그대로 둡니다. */
+    var beforePurge = state.items.length;
+    state.items = state.items.filter(function (x) { return PURGED_SYNC_SOURCES.indexOf(x.source) === -1; });
+    if (state.items.length !== beforePurge) save();
     if (pref.legacySeedPurged) return;
     var before = state.items.length;
     state.items = state.items.filter(function (x) { return x.source !== LEGACY_SEED_SOURCE; });
@@ -398,10 +404,8 @@
       var img = el("img", "card-thumb");
       img.src = item.thumb; img.alt = ""; img.loading = "lazy";
       img.addEventListener("error", function () {
+        /* 썸네일 주소가 만료됐거나 막혔을 때는 깨진 아이콘 대신 영역만 숨깁니다. */
         img.remove();
-        var ph = el("div", "card-thumb thumb-fallback", PLATFORM[item.platform].short);
-        ph.style.background = PLATFORM[item.platform].color;
-        c.insertBefore(ph, h);
       });
       c.appendChild(img);
     }
@@ -626,6 +630,7 @@
 
   function renderToday() {
     var host = $("todaySlot");
+    if (!host) return;
     host.innerHTML = "";
     var item = state.items.find(function (x) { return x.id === state.todayId; });
     if (!item || item.status === "archived") { item = pickToday(); state.todayId = item ? item.id : null; }
@@ -744,6 +749,7 @@
             body: r.body || "",
             tags: r.tags || [],
             createdAt: r.createdAt || null,
+            thumb: r.image || "",
             source: LIVE_SYNC_SOURCE
           }, { silent: true, update: !!dup });
           if (res.ok) { if (res.updated) updated++; else added++; }
@@ -1009,7 +1015,7 @@
       render();
     });
     $("moreBtn").addEventListener("click", loadMore);
-    $("shuffleBtn").addEventListener("click", function () {
+    if ($("shuffleBtn")) $("shuffleBtn").addEventListener("click", function () {
       state.todayId = null; renderToday();
     });
     $("themeBtn").addEventListener("click", function () {
@@ -1047,6 +1053,10 @@
       copyText($("bmCode").textContent, "북마크렛 코드를 복사했습니다");
     });
     $("settingsBtn").addEventListener("click", function () { openDlg($("settingsDlg")); });
+    if ($("quickAddBtn")) $("quickAddBtn").addEventListener("click", function () {
+      openDlg($("settingsDlg"));
+      setTimeout(function () { $("addUrl").focus(); }, 60);
+    });
     $("clearBtn").addEventListener("click", function () {
       if (!confirm("이 브라우저의 북마크 " + state.items.length + "건을 모두 지웁니다.\n백업하지 않았다면 되돌릴 수 없습니다. 계속할까요?")) return;
       var backup = state.items.slice();
@@ -1061,7 +1071,7 @@
     document.addEventListener("keydown", function (e) {
       var tag = (e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === "n") { e.preventDefault(); $("addUrl").focus(); }
+      if (e.key === "n") { e.preventDefault(); openDlg($("settingsDlg")); setTimeout(function () { $("addUrl").focus(); }, 60); }
       else if (e.key === "/") { e.preventDefault(); $("search").focus(); }
     });
   }
