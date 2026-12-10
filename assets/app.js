@@ -1,0 +1,1031 @@
+/* 북마크 보드 — 단일 정적 앱. 데이터는 이 브라우저의 localStorage에만 저장됩니다. */
+(function () {
+  "use strict";
+
+  var LS_ITEMS = "bmhub.v1.items";
+  var LS_PREF = "bmhub.v1.pref";
+  var PAGE = 30;
+
+  var CATS = {
+    A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
+    E: "인쇄·제작 실무", F: "마케팅·비즈니스", G: "커리어·구직", H: "AI·테크·앱",
+    I: "생활·DIY·문구", J: "글귀·마인드셋", K: "여행·공간·전시", L: "보관(광고·유머)"
+  };
+
+  var PLATFORM = {
+    instagram: { label: "Instagram", short: "IG", color: "var(--badge-ig)" },
+    threads: { label: "Threads", short: "TH", color: "var(--badge-th)" },
+    x: { label: "X", short: "X", color: "var(--badge-x)" },
+    other: { label: "기타", short: "＋", color: "var(--badge-other)" }
+  };
+
+  var state = {
+    items: [],
+    view: { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE },
+    todayId: null
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  var SVG = {
+    check: "M20 6 9 17l-5-5",
+    undo: "M3 12a9 9 0 1 0 3-6.7M3 4v5h5",
+    star: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.7l5.9-.8z",
+    box: "M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM3 4h18v4H3zM9 12h6",
+    trash: "M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13",
+    ext: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+  };
+  function icon(path, cls) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", path);
+    s.appendChild(p);
+    if (cls) s.setAttribute("class", cls);
+    return s;
+  }
+
+  /* ---------------- storage ---------------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_ITEMS);
+      state.items = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(state.items)) state.items = [];
+    } catch (e) { state.items = []; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(LS_ITEMS, JSON.stringify(state.items));
+      return true;
+    } catch (e) {
+      toast("저장 공간이 가득 찼습니다. 설정에서 백업 후 오래된 항목을 정리하세요.", null, 6000);
+      return false;
+    }
+  }
+  function savePref() {
+    try {
+      localStorage.setItem(LS_PREF, JSON.stringify(pref));
+    } catch (e) { /* ignore */ }
+  }
+
+  var pref = { theme: "system", seeded: false };
+  try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(LS_PREF) || "{}")); } catch (e) {}
+
+  /* ---------------- url helpers ---------------- */
+  function detectPlatform(url) {
+    var u = String(url || "").toLowerCase();
+    if (/instagram\.com\/(p|reel|reels|tv|share)\//.test(u) || /instagram\.com\/stories\//.test(u)) return "instagram";
+    if (/threads\.(net|com)\/@[^/]+\/post\//.test(u)) return "threads";
+    if (/(x\.com|twitter\.com)\/[a-z0-9_]+\/status\//.test(u)) return "x";
+    if (/instagr\.am\//.test(u)) return "instagram";
+    return "other";
+  }
+  function normalizeUrl(url) {
+    var s = String(url || "").trim();
+    if (!s) return "";
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    try {
+      var u = new URL(s);
+      var host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+      var path = u.pathname.replace(/\/+$/, "");
+      return host + path;
+    } catch (e) { return s.toLowerCase().replace(/\/+$/, ""); }
+  }
+  function cleanUrl(url) {
+    var s = String(url || "").trim();
+    if (!s) return "";
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    try {
+      var u = new URL(s);
+      ["igsh", "igshid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "s", "t", "ref_src", "ref_url"].forEach(function (k) {
+        u.searchParams.delete(k);
+      });
+      if (!u.search) u.search = "";
+      return u.toString();
+    } catch (e) { return s; }
+  }
+  function extractAuthor(url) {
+    try {
+      var u = new URL(url);
+      var m = u.pathname.match(/^\/@([^/]+)\//);
+      if (m) return "@" + m[1];
+      m = u.pathname.match(/^\/([A-Za-z0-9_]{2,})\/status\//);
+      if (m && !["i", "home", "search", "intent"].includes(m[1])) return "@" + m[1];
+      return "";
+    } catch (e) { return ""; }
+  }
+  function firstLine(text, max) {
+    var s = String(text || "").trim().split(/\r?\n/)[0];
+    s = s.replace(/\s+/g, " ").trim();
+    max = max || 90;
+    return s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s;
+  }
+  function uid() {
+    return "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ---------------- data ---------------- */
+  function makeItem(o) {
+    var url = cleanUrl(o.url);
+    var platform = o.platform || detectPlatform(url);
+    var body = String(o.body || "").trim();
+    var title = String(o.title || "").trim() || firstLine(body) || "제목 없음";
+    var tags = (o.tags || []).filter(Boolean).map(String);
+    return {
+      id: o.id || uid(),
+      url: url,
+      platform: platform,
+      author: o.author || extractAuthor(url),
+      title: title,
+      body: body,
+      tags: tags,
+      status: o.status === "read" || o.status === "archived" ? o.status : "unread",
+      fav: !!o.fav,
+      thumb: o.thumb || "",
+      createdAt: o.createdAt || null,
+      source: o.source || "manual"
+    };
+  }
+
+  function addItem(o, opts) {
+    opts = opts || {};
+    var item = makeItem(o);
+    if (!item.url) return { ok: false, reason: "주소가 없습니다" };
+    var key = normalizeUrl(item.url);
+    var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
+    if (dup) {
+      if (opts.update) {
+        if (item.body) dup.body = item.body;
+        if (item.title && item.title !== "제목 없음") dup.title = item.title;
+        if (item.tags.length) dup.tags = Array.from(new Set(dup.tags.concat(item.tags)));
+        save();
+        return { ok: true, item: dup, updated: true };
+      }
+      return { ok: false, reason: "이미 담긴 링크입니다", dup: dup };
+    }
+    state.items.unshift(item);
+    if (!opts.silent) save();
+    return { ok: true, item: item };
+  }
+
+  /* ---------------- filters ---------------- */
+  function matches(item) {
+    var v = state.view;
+    if (v.platform !== "all" && item.platform !== v.platform) return false;
+    if (v.status === "unread" && item.status !== "unread") return false;
+    if (v.status === "read" && item.status !== "read") return false;
+    if (v.status === "fav" && !item.fav) return false;
+    if (v.status === "archived" && item.status !== "archived") return false;
+    if (v.status !== "archived" && item.status === "archived") return false;
+    if (v.tag && !(item.tags || []).includes(v.tag)) return false;
+    if (v.q) {
+      var q = v.q.toLowerCase();
+      var hay = [item.title, item.body, item.author, (item.tags || []).join(" ")].join(" ").toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function sorted(list) {
+    var out = list.slice();
+    var withDate = function (x) { return x.createdAt ? Date.parse(x.createdAt) || 0 : 0; };
+    if (state.view.sort === "title") {
+      out.sort(function (a, b) { return String(a.title).localeCompare(String(b.title), "ko"); });
+    } else if (state.view.sort === "old") {
+      out.sort(function (a, b) { return withDate(a) - withDate(b); });
+    } else if (state.view.sort === "unread") {
+      out.sort(function (a, b) {
+        var ua = a.status === "unread" ? 0 : 1, ub = b.status === "unread" ? 0 : 1;
+        if (ua !== ub) return ua - ub;
+        return withDate(b) - withDate(a);
+      });
+    } else {
+      out.sort(function (a, b) { return withDate(b) - withDate(a); });
+    }
+    return out;
+  }
+
+  /* ---------------- render ---------------- */
+  function render() {
+    renderTop();
+    renderPlatforms();
+    renderStatusChips();
+    renderTags();
+    renderFeed();
+    renderRail();
+    renderToday();
+    renderFilterSummary();
+  }
+
+  function renderTop() {
+    var total = state.items.length;
+    var unread = state.items.filter(function (x) { return x.status === "unread"; }).length;
+    $("topCount").textContent = total ? total + "개 · 안 읽음 " + unread : "아직 비어 있음";
+  }
+
+  function renderPlatforms() {
+    var host = $("platformTiles");
+    host.innerHTML = "";
+    var defs = [
+      { key: "all", label: "전체", color: "var(--accent)" },
+      { key: "instagram", label: "인스타", color: PLATFORM.instagram.color },
+      { key: "threads", label: "스레드", color: PLATFORM.threads.color },
+      { key: "x", label: "X", color: PLATFORM.x.color }
+    ];
+    // 전체 타일 + 3개 플랫폼 = 4칸이므로, 전체는 별도 컨트롤로 두고 3개만 노출
+    defs.slice(1).forEach(function (d) {
+      var list = state.items.filter(function (x) { return x.platform === d.key; });
+      var un = list.filter(function (x) { return x.status === "unread"; }).length;
+      var b = el("button", "tile");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.view.platform === d.key));
+      var top = el("div", "tile-top");
+      var dot = el("span", "dot");
+      dot.style.background = d.color;
+      top.appendChild(dot);
+      top.appendChild(el("span", "tile-name", d.label));
+      var num = el("div", "tile-num", String(un));
+      var sub = el("div", "tile-sub", "전체 " + list.length + " · 안 읽음");
+      b.appendChild(top); b.appendChild(num); b.appendChild(sub);
+      b.addEventListener("click", function () {
+        state.view.platform = state.view.platform === d.key ? "all" : d.key;
+        state.view.limit = PAGE;
+        render();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function renderStatusChips() {
+    var host = $("statusChips");
+    host.innerHTML = "";
+    var count = function (fn) { return state.items.filter(fn).length; };
+    var defs = [
+      { key: "all", label: "전체", n: state.items.filter(function (x) { return x.status !== "archived"; }).length },
+      { key: "unread", label: "안 읽음", n: count(function (x) { return x.status === "unread"; }) },
+      { key: "read", label: "읽음", n: count(function (x) { return x.status === "read"; }) },
+      { key: "fav", label: "즐겨찾기", n: count(function (x) { return !!x.fav; }) },
+      { key: "archived", label: "보관함", n: count(function (x) { return x.status === "archived"; }) }
+    ];
+    defs.forEach(function (d) {
+      var b = el("button", "chip");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.view.status === d.key));
+      b.appendChild(el("span", null, d.label));
+      b.appendChild(el("span", "n", String(d.n)));
+      b.addEventListener("click", function () {
+        state.view.status = d.key;
+        state.view.limit = PAGE;
+        render();
+      });
+      host.appendChild(b);
+    });
+    if (state.view.platform !== "all") {
+      var p = el("button", "chip");
+      p.type = "button";
+      p.setAttribute("aria-pressed", "true");
+      p.appendChild(el("span", null, PLATFORM[state.view.platform].label + " 해제"));
+      p.addEventListener("click", function () { state.view.platform = "all"; render(); });
+      host.appendChild(p);
+    }
+  }
+
+  function tagCounts() {
+    var map = new Map();
+    state.items.forEach(function (x) {
+      (x.tags || []).forEach(function (t) { map.set(t, (map.get(t) || 0) + 1); });
+    });
+    return Array.from(map.entries()).sort(function (a, b) { return b[1] - a[1]; });
+  }
+
+  function renderTags() {
+    var host = $("tagChips");
+    host.innerHTML = "";
+    var tags = tagCounts().slice(0, 10);
+    $("tagTotal").textContent = tagCounts().length + "종";
+    tags.forEach(function (t) {
+      var b = el("button", "chip tag");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.view.tag === t[0]));
+      b.appendChild(el("span", null, t[0]));
+      b.appendChild(el("span", "n", String(t[1])));
+      b.addEventListener("click", function () {
+        state.view.tag = state.view.tag === t[0] ? null : t[0];
+        state.view.limit = PAGE;
+        render();
+      });
+      host.appendChild(b);
+    });
+    var cloud = $("tagCloud");
+    cloud.innerHTML = "";
+    tagCounts().slice(0, 16).forEach(function (t) {
+      var b = el("button", "chip tag");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.view.tag === t[0]));
+      b.appendChild(el("span", null, t[0] + " " + t[1]));
+      b.addEventListener("click", function () {
+        state.view.tag = state.view.tag === t[0] ? null : t[0];
+        state.view.limit = PAGE;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      cloud.appendChild(b);
+    });
+  }
+
+  function renderFilterSummary() {
+    var v = state.view;
+    var bits = [];
+    bits.push(v.platform === "all" ? "모든 플랫폼" : PLATFORM[v.platform].label);
+    var st = { all: "전체", unread: "안 읽음", read: "읽음", fav: "즐겨찾기", archived: "보관함" }[v.status];
+    bits.push(st);
+    if (v.tag) bits.push("#" + v.tag);
+    if (v.q) bits.push('"' + v.q + '"');
+    $("filterSummary").textContent = bits.join(" · ");
+  }
+
+  function card(item) {
+    var c = el("article", "card" + (item.status === "read" ? " is-read" : "") + (item.status === "archived" ? " is-archived" : "") + (item.title === "제목 없음" ? " no-title" : ""));
+    c.dataset.id = item.id;
+
+    var head = el("div", "card-head");
+    var badge = el("span", "badge " + item.platform, PLATFORM[item.platform].short);
+    badge.title = PLATFORM[item.platform].label;
+    head.appendChild(badge);
+    head.appendChild(el("span", "who", item.author || PLATFORM[item.platform].label));
+    head.appendChild(el("span", "date", item.createdAt ? fmtDate(item.createdAt) : ""));
+    c.appendChild(head);
+
+    if (item.thumb) {
+      var img = el("img", "card-thumb");
+      img.src = item.thumb; img.alt = ""; img.loading = "lazy";
+      img.addEventListener("error", function () {
+        img.remove();
+        var ph = el("div", "card-thumb thumb-fallback", PLATFORM[item.platform].short);
+        ph.style.background = PLATFORM[item.platform].color;
+        c.insertBefore(ph, h);
+      });
+      c.appendChild(img);
+    }
+
+    var h = el("h3", "card-title", item.title);
+    c.appendChild(h);
+
+    if (item.body) {
+      c.appendChild(el("p", "card-body", item.body));
+      var more = el("button", "card-more", "펼치기");
+      more.type = "button";
+      more.hidden = item.body.length < 150;
+      more.addEventListener("click", function (e) { e.stopPropagation(); toggleCard(); });
+      c.appendChild(more);
+      var toggleCard = function () {
+        var open = c.classList.toggle("expanded");
+        more.textContent = open ? "접기" : "펼치기";
+      };
+      h.addEventListener("click", toggleCard);
+      c.querySelector(".card-body").addEventListener("click", toggleCard);
+      h.style.cursor = "pointer";
+    }
+
+    var foot = el("div", "card-foot");
+    var tags = el("div", "card-tags");
+    (item.tags || []).slice(0, 3).forEach(function (t) {
+      var pill = el("span", "tagpill", "#" + t);
+      tags.appendChild(pill);
+    });
+    if ((item.tags || []).length > 3) tags.appendChild(el("span", "tagpill", "+" + (item.tags.length - 3)));
+    foot.appendChild(tags);
+
+    var tools = el("div", "card-tools");
+    tools.appendChild(toolBtn(item.status === "read" ? SVG.undo : SVG.check, "읽음 표시 전환", item.status === "read", function () { markRead(item, item.status !== "read"); }, ""));
+    tools.appendChild(toolBtn(SVG.star, "즐겨찾기", item.fav, function () {
+      item.fav = !item.fav; save(); render();
+    }, "fav"));
+    tools.appendChild(toolBtn(SVG.box, item.status === "archived" ? "보관함에서 꺼내기" : "보관함으로", item.status === "archived", function () {
+      item.status = item.status === "archived" ? "read" : "archived";
+      save(); render();
+      toast(item.status === "archived" ? "보관함으로 옮겼습니다" : "보관함에서 꺼냈습니다");
+    }, ""));
+    var ext = el("a", "tool", null);
+    ext.href = item.url; ext.target = "_blank"; ext.rel = "noopener noreferrer";
+    ext.title = "원문 열기"; ext.setAttribute("aria-label", "원문 열기");
+    ext.appendChild(icon(SVG.ext));
+    ext.addEventListener("click", function () { markRead(item, true); });
+    tools.appendChild(ext);
+    tools.appendChild(toolBtn(SVG.trash, "보드에서 해제 (원본 저장은 유지)", false, function () {
+      removeItem(item);
+    }, "remove"));
+    foot.appendChild(tools);
+    c.appendChild(foot);
+    return c;
+  }
+
+  function toolBtn(path, label, pressed, onClick, cls) {
+    var b = el("button", "tool" + (cls ? " " + cls : ""));
+    b.type = "button";
+    b.title = label; b.setAttribute("aria-label", label);
+    b.setAttribute("aria-pressed", String(!!pressed));
+    b.appendChild(icon(path));
+    b.addEventListener("click", function (e) { e.stopPropagation(); onClick(); });
+    return b;
+  }
+
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var y = d.getFullYear() % 100;
+    return String(y).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+  }
+
+  function markRead(item, read) {
+    item.status = read ? "read" : "unread";
+    save(); render();
+  }
+
+  function removeItem(item) {
+    var idx = state.items.indexOf(item);
+    if (idx === -1) return;
+    state.items.splice(idx, 1);
+    save(); render();
+    toast("보드에서 해제했습니다 · 인스타그램 원본 저장은 그대로", function () {
+      state.items.splice(idx, 0, item);
+      save(); render();
+    }, 6000);
+  }
+
+  function renderFeed() {
+    var host = $("feed");
+    host.innerHTML = "";
+    var list = sorted(state.items.filter(matches));
+    $("feedCount").textContent = list.length ? list.length + "건" : "";
+    var slice = list.slice(0, state.view.limit);
+    var frag = document.createDocumentFragment();
+    slice.forEach(function (it) { frag.appendChild(card(it)); });
+    host.appendChild(frag);
+
+    var empty = $("feedEmpty");
+    if (!list.length) {
+      empty.hidden = false;
+      if (!state.items.length) {
+        empty.textContent = "";
+        var wrap = el("div", null);
+        wrap.appendChild(el("div", null, "아직 담긴 북마크가 없습니다."));
+        var b = el("button", "btn sm", "기존 인스타 북마크 470건 불러오기");
+        b.type = "button"; b.style.marginTop = "12px";
+        b.addEventListener("click", function () { seed(true); });
+        wrap.appendChild(b);
+        empty.appendChild(wrap);
+      } else {
+        empty.textContent = "이 조건에 맞는 북마크가 없습니다. 필터를 초기화해 보세요.";
+      }
+    } else {
+      empty.hidden = true;
+    }
+
+    $("moreWrap").hidden = list.length <= state.view.limit;
+    $("moreBtn").textContent = "더 보기 (" + Math.max(0, list.length - state.view.limit) + ")";
+  }
+
+  function renderRail() {
+    var total = state.items.length;
+    var read = state.items.filter(function (x) { return x.status === "read"; }).length;
+    var pct = total ? Math.round((read / total) * 100) : 0;
+    $("readPct").textContent = pct + "%";
+    $("readBar").style.width = pct + "%";
+    $("statTotal").textContent = total;
+    $("statUnread").textContent = state.items.filter(function (x) { return x.status === "unread"; }).length;
+    $("statFav").textContent = state.items.filter(function (x) { return !!x.fav; }).length;
+    $("statArchived").textContent = state.items.filter(function (x) { return x.status === "archived"; }).length;
+    var bytes = new Blob([JSON.stringify(state.items)]).size;
+    $("statSize").textContent = bytes > 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+
+  function pickToday() {
+    var pool = state.items.filter(function (x) {
+      return x.status !== "archived" && x.id !== state.todayId;
+    });
+    var fav = pool.filter(function (x) { return x.fav; });
+    var unread = pool.filter(function (x) { return x.status === "unread" && x.body; });
+    var pick = (fav.length && Math.random() < 0.5 ? fav : (unread.length ? unread : pool));
+    if (!pick.length) return null;
+    return pick[Math.floor(Math.random() * pick.length)];
+  }
+
+  function renderToday() {
+    var host = $("todaySlot");
+    host.innerHTML = "";
+    var item = state.items.find(function (x) { return x.id === state.todayId; });
+    if (!item || item.status === "archived") { item = pickToday(); state.todayId = item ? item.id : null; }
+    if (!item) {
+      var e = el("div", "empty", "담긴 북마크가 생기면 여기서 하나씩 다시 읽습니다.");
+      host.appendChild(e);
+      return;
+    }
+    var meta = el("div", "today-meta");
+    var b = el("span", "badge " + item.platform, PLATFORM[item.platform].short);
+    meta.appendChild(b);
+    meta.appendChild(el("span", null, item.author || PLATFORM[item.platform].label));
+    host.appendChild(meta);
+    var t = el("h3", "today-title");
+    var a = el("a", null, item.title);
+    a.href = item.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.addEventListener("click", function () { markRead(item, true); });
+    t.appendChild(a);
+    host.appendChild(t);
+    host.appendChild(el("p", "today-body", item.body || "본문이 저장되어 있지 않습니다. 원문에서 확인하세요."));
+    var acts = el("div", "today-actions");
+    var readBtn = el("button", "btn sm", item.status === "read" ? "안 읽음으로" : "읽음");
+    readBtn.type = "button";
+    readBtn.addEventListener("click", function () { markRead(item, item.status !== "read"); });
+    acts.appendChild(readBtn);
+    var favBtn = el("button", "btn sm ghost", item.fav ? "★ 즐겨찾기" : "☆ 즐겨찾기");
+    favBtn.type = "button";
+    favBtn.addEventListener("click", function () { item.fav = !item.fav; save(); render(); });
+    acts.appendChild(favBtn);
+    var openBtn = el("a", "btn sm ghost", "원문 열기");
+    openBtn.href = item.url; openBtn.target = "_blank"; openBtn.rel = "noopener noreferrer";
+    openBtn.addEventListener("click", function () { markRead(item, true); });
+    acts.appendChild(openBtn);
+    host.appendChild(acts);
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = [];
+  function toast(msg, action, ms) {
+    var host = $("toasts");
+    var t = el("div", "toast");
+    t.appendChild(el("span", "msg", msg));
+    if (action) {
+      var b = el("button", null, "실행 취소");
+      b.type = "button";
+      b.addEventListener("click", function () {
+        action();
+        t.remove();
+      });
+      t.appendChild(b);
+    }
+    var close = el("button", null, "닫기");
+    close.type = "button";
+    close.style.color = "var(--text-tertiary)";
+    close.addEventListener("click", function () { t.remove(); });
+    t.appendChild(close);
+    host.appendChild(t);
+    var id = setTimeout(function () { t.remove(); }, ms || 3800);
+    toastTimer.push(id);
+    if (host.children.length > 3) host.firstElementChild.remove();
+  }
+
+  /* ---------------- seeding ---------------- */
+  function seed(showToast) {
+    fetch("data/seed-instagram.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("seed " + r.status); return r.json(); })
+      .then(function (rows) {
+        var added = 0;
+        rows.slice().reverse().forEach(function (r) {
+          var res = addItem({
+            id: "ig" + r.n,
+            url: r.u,
+            platform: "instagram",
+            title: r.t,
+            body: r.b || "",
+            tags: r.g ? [r.g] : [],
+            status: r.d ? "read" : "unread",
+            createdAt: r.at || null,
+            source: "instagram-2026-11-22"
+          }, { silent: true });
+          if (res.ok) added++;
+        });
+        pref.seeded = true; savePref(); save(); render();
+        if (added && showToast) toast("기존 인스타 북마크 " + added + "건을 불러왔습니다");
+      })
+      .catch(function () {
+        render();
+        if (showToast) toast("기존 데이터 파일을 불러오지 못했습니다", null, 5000);
+      });
+  }
+
+  /* ---------------- import ---------------- */
+  function parseAny(text, name) {
+    var trimmed = String(text || "").trim();
+    var data = null;
+    if (trimmed[0] === "{" || trimmed[0] === "[") {
+      try { data = JSON.parse(trimmed); } catch (e) {}
+    }
+    if (data == null) {
+      var eq = trimmed.indexOf("=");
+      if (eq > -1) {
+        var body = trimmed.slice(eq + 1).trim().replace(/;\s*$/, "");
+        try { data = JSON.parse(body); } catch (e) {}
+      }
+    }
+    if (data == null && /\.csv$/i.test(name || "")) return parseCSV(trimmed);
+    if (data == null) throw new Error("읽을 수 없는 형식입니다 (JSON 또는 CSV)");
+    return normalizeImport(data);
+  }
+
+  function normalizeImport(data) {
+    if (Array.isArray(data)) {
+      if (data.length && (data[0].items || data[0].entry)) {
+        // 구식 뷰어 / 알 수 없는 래퍼
+        var flat = [];
+        data.forEach(function (d) {
+          if (Array.isArray(d.items)) flat = flat.concat(d.items);
+          else if (Array.isArray(d.entry)) flat = flat.concat(d.entry);
+          else flat.push(d);
+        });
+        return flat.map(guessItem).filter(Boolean);
+      }
+      return data.map(guessItem).filter(Boolean);
+    }
+    if (data && typeof data === "object") {
+      if (Array.isArray(data.items)) return data.items.map(guessItem).filter(Boolean);
+      var keys = ["saved_saved_media", "saved_media", "saved_posts", "saved"];
+      for (var i = 0; i < keys.length; i++) {
+        if (Array.isArray(data[keys[i]])) return data[keys[i]].map(guessItem).filter(Boolean);
+      }
+      // 임의 객체: 배열 값을 가진 첫 키를 사용
+      for (var k in data) {
+        if (Array.isArray(data[k])) return data[k].map(guessItem).filter(Boolean);
+      }
+    }
+    return [];
+  }
+
+  function guessItem(o) {
+    if (!o || typeof o !== "object") return null;
+    var url = o.url || o.href || o.u || o.link || o.permalink || "";
+    var body = o.body || o.bodyText || o.p || o.caption || o.text || o.fullText || "";
+    var title = o.title || o.t || "";
+    var tags = Array.isArray(o.tags) ? o.tags.slice() : [];
+    var createdAt = o.createdAt || null;
+
+    if (o.like) {
+      url = (o.like.expandedUrl || (o.like.tweetId ? "https://x.com/i/status/" + o.like.tweetId : ""));
+      body = o.like.fullText || body;
+    }
+    if (o.tweet) {
+      url = o.tweet.expandedUrl || (o.tweet.id ? "https://x.com/i/status/" + o.tweet.id : "");
+      body = o.tweet.fullText || body;
+      if (o.tweet.createdAt) createdAt = new Date(o.tweet.createdAt).toISOString();
+    }
+    // 인스타 내보내기 구조
+    if (o.string_map_data) {
+      var sm = o.string_map_data;
+      for (var key in sm) {
+        if (sm[key] && sm[key].href) {
+          url = sm[key].href;
+          if (sm[key].timestamp) createdAt = new Date(Number(sm[key].timestamp) * 1000).toISOString();
+          break;
+        }
+      }
+      if (!body && o.title) body = o.title;
+    }
+    // 구 뷰어 형식: c = 카테고리 코드
+    if (o.c && CATS[o.c]) tags.push(CATS[o.c]);
+    if (o.d != null && !o.status) { /* 구 필드: 무시 */ }
+    if (!createdAt && o.timestamp) {
+      var ts = Number(o.timestamp);
+      createdAt = new Date(ts > 1e11 ? ts : ts * 1000).toISOString();
+    }
+    url = String(url || "").trim();
+    if (!url || !/^https?:\/\//i.test(url)) {
+      if (/^[\w.-]+\.[a-z]{2,}\//i.test(url)) url = "https://" + url;
+      else return null;
+    }
+    return {
+      url: url,
+      title: title,
+      body: body,
+      tags: tags,
+      createdAt: createdAt
+    };
+  }
+
+  function parseCSV(text) {
+    var rows = [];
+    var row = [], cell = "", quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (quoted) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    var find = function (names) {
+      for (var n = 0; n < names.length; n++) {
+        var idx = head.indexOf(names[n]);
+        if (idx > -1) return idx;
+      }
+      return -1;
+    };
+    var iUrl = find(["url", "link", "href", "주소", "게시물 url"]);
+    var iTitle = find(["title", "제목", "text", "게시물 제목"]);
+    var iBody = find(["body", "caption", "본문", "본문 내용 (caption)", "내용"]);
+    var iTags = find(["tags", "tag", "태그", "카테고리"]);
+    if (iUrl === -1) iUrl = 0;
+    return rows.slice(1).map(function (r) {
+      var url = (r[iUrl] || "").trim().replace(/^"|"$/g, "");
+      if (!url) return null;
+      return {
+        url: url,
+        title: iTitle > -1 ? r[iTitle] : "",
+        body: iBody > -1 ? r[iBody] : "",
+        tags: iTags > -1 && r[iTags] ? String(r[iTags]).split(/[;,|]/).map(function (s) { return s.trim(); }) : []
+      };
+    }).filter(Boolean);
+  }
+
+  function readFile(file) {
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) { toast("25MB가 넘는 파일은 읽을 수 없습니다", null, 5000); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var list = parseAny(String(reader.result), file.name);
+        if (!list.length) { toast("가져올 북마크를 찾지 못했습니다", null, 5000); return; }
+        var dist = {};
+        list.forEach(function (o) {
+          var p = detectPlatform(o.url);
+          dist[p] = (dist[p] || 0) + 1;
+        });
+        var distText = Object.keys(dist).map(function (k) { return PLATFORM[k].label + " " + dist[k]; }).join(" · ");
+        if (!confirm(file.name + "\n\n" + list.length + "건을 찾았습니다 (" + distText + ")\n이 중 이미 담긴 링크는 건너뜁니다. 가져올까요?")) return;
+        var added = 0, skipped = 0;
+        list.forEach(function (o) {
+          var res = addItem(o, { silent: true });
+          if (res.ok) added++; else skipped++;
+        });
+        save(); render();
+        toast(file.name + " · " + added + "건 추가" + (skipped ? ", " + skipped + "건 중복·제외" : ""));
+      } catch (err) {
+        toast("가져오기 실패: " + err.message, null, 6000);
+      }
+    };
+    reader.onerror = function () { toast("파일을 읽지 못했습니다", null, 5000); };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function exportJSON() {
+    var payload = { app: "bookmark-board", version: 1, exportedAt: new Date().toISOString(), count: state.items.length, items: state.items };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    var d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = "bookmarks-" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast("백업 파일을 내려받았습니다 (" + state.items.length + "건)");
+  }
+
+  /* ---------------- theme ---------------- */
+  var mql = window.matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme() {
+    var dark = pref.theme === "dark" || (pref.theme === "system" && mql.matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (meta) meta.setAttribute("content", dark ? "#101214" : "#F2F4F6");
+    $("themeBtn").title = "테마: " + ({ light: "라이트", dark: "다크", system: "시스템" }[pref.theme]);
+  }
+  mql.addEventListener("change", function () { if (pref.theme === "system") applyTheme(); });
+
+  /* ---------------- dialogs ---------------- */
+  function openDlg(d) {
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  }
+  document.querySelectorAll("dialog [data-close]").forEach(function (b) {
+    b.addEventListener("click", function () { b.closest("dialog").close(); });
+  });
+  document.querySelectorAll("dialog").forEach(function (d) {
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  });
+
+  function buildBookmarklet() {
+    var base = location.origin + location.pathname;
+    var code = "javascript:(function(){var u=location.href,t=document.title,s='';try{s=String(window.getSelection()||'').slice(0,1500)}catch(e){};window.open('" +
+      base + "?add='+encodeURIComponent(u)+'&title='+encodeURIComponent(t)+'&body='+encodeURIComponent(s),'bmb','width=480,height=760');})();";
+    $("bmCode").textContent = code;
+    return code;
+  }
+
+  /* ---------------- events ---------------- */
+  function bind() {
+    $("addForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      submitAdd();
+    });
+    $("addUrl").addEventListener("input", function () {
+      var p = detectPlatform($("addUrl").value);
+      var b = $("pfBadge");
+      b.textContent = PLATFORM[p].short;
+      b.style.background = PLATFORM[p].color;
+    });
+    $("addUrl").addEventListener("input", function () {
+      var v = $("addUrl").value;
+      if (v.indexOf("\n") === -1) return;
+      var urls = (v.match(/https?:\/\/[^\s]+/g) || []).length ? (v.match(/https?:\/\/[^\s]+/g) || []) : v.split(/\n+/).filter(Boolean);
+      $("addUrl").value = urls[0] || "";
+      if (urls.length > 1) batchAdd(urls.slice(1));
+    });
+    $("addUrl").addEventListener("paste", function (e) {
+      var block = (e.clipboardData || window.clipboardData).getData("text") || "";
+      var urls = block.match(/https?:\/\/[^\s"'<>]+/g) || [];
+      if (urls.length > 1) { e.preventDefault(); $("addUrl").value = urls[0]; batchAdd(urls.slice(1)); }
+      else setTimeout(function () { $("addUrl").dispatchEvent(new Event("input")); }, 0);
+    });
+
+    $("search").addEventListener("input", debounce(function (e) {
+      state.view.q = e.target.value.trim();
+      state.view.limit = PAGE;
+      renderFeed(); renderFilterSummary();
+    }, 160));
+    $("sortSel").addEventListener("change", function (e) {
+      state.view.sort = e.target.value; state.view.limit = PAGE; renderFeed();
+    });
+    $("pfBadge").style.cursor = "default";
+    $("resetBtn").addEventListener("click", function () {
+      state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+      $("search").value = ""; $("sortSel").value = "new";
+      render();
+    });
+    $("moreBtn").addEventListener("click", function () {
+      state.view.limit += PAGE; renderFeed();
+    });
+    $("shuffleBtn").addEventListener("click", function () {
+      state.todayId = null; renderToday();
+    });
+    $("themeBtn").addEventListener("click", function () {
+      pref.theme = pref.theme === "light" ? "dark" : pref.theme === "dark" ? "system" : "light";
+      savePref(); applyTheme();
+      toast("테마: " + ({ light: "라이트", dark: "다크", system: "시스템" }[pref.theme]));
+    });
+
+    $("dropzone").addEventListener("click", function () { $("fileInput").click(); });
+    $("dropzone").addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("fileInput").click(); }
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      $("dropzone").addEventListener(ev, function (e) {
+        e.preventDefault(); $("dropzone").classList.add("over");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      $("dropzone").addEventListener(ev, function (e) {
+        e.preventDefault(); $("dropzone").classList.remove("over");
+      });
+    });
+    $("dropzone").addEventListener("drop", function (e) {
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      readFile(f);
+    });
+    $("fileInput").addEventListener("change", function (e) { readFile(e.target.files[0]); e.target.value = ""; });
+
+    $("exportBtn").addEventListener("click", exportJSON);
+    $("exportBtn2").addEventListener("click", exportJSON);
+    $("importBtn").addEventListener("click", function () { $("fileInput").click(); });
+    $("importBtn2").addEventListener("click", function () { $("fileInput").click(); });
+    $("bookmarkletBtn").addEventListener("click", function () { buildBookmarklet(); openDlg($("bmDlg")); });
+    $("bmCopy").addEventListener("click", function () {
+      copyText($("bmCode").textContent, "북마크렛 코드를 복사했습니다");
+    });
+    $("settingsBtn").addEventListener("click", function () { openDlg($("settingsDlg")); });
+    $("reseedBtn").addEventListener("click", function () { seed(true); });
+    $("clearBtn").addEventListener("click", function () {
+      if (!confirm("이 브라우저의 북마크 " + state.items.length + "건을 모두 지웁니다. 백업하지 않았다면 되돌릴 수 없습니다.")) return;
+      var backup = state.items.slice();
+      state.items = []; save(); render();
+      toast("모두 비웠습니다", function () { state.items = backup; save(); render(); }, 8000);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "n") { e.preventDefault(); $("addUrl").focus(); }
+      else if (e.key === "/") { e.preventDefault(); $("search").focus(); }
+    });
+  }
+
+  function submitAdd() {
+    var raw = $("addUrl").value.trim();
+    if (!raw) { $("addUrl").focus(); return; }
+    var m = raw.match(/https?:\/\/[^\s]+/);
+    var url = m ? m[0] : raw;
+    var res = addItem({
+      url: url,
+      title: $("addTitle").value.trim(),
+      tags: $("addTags").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean)
+    }, { update: true });
+    if (res.ok && res.updated) {
+      $("addUrl").value = ""; $("addTitle").value = ""; $("addTags").value = "";
+      render();
+      toast("이미 담긴 링크입니다 · 내용을 갱신했습니다");
+      return;
+    }
+    if (!res.ok) {
+      toast(res.reason);
+      if (res.dup) {
+        state.view.q = ""; $("search").value = "";
+        state.view.status = "all"; state.view.tag = null; state.view.platform = "all";
+        state.view.limit = PAGE;
+        render();
+        var node = document.querySelector('[data-id="' + res.dup.id + '"]');
+        if (node) node.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+    $("addUrl").value = ""; $("addTitle").value = ""; $("addTags").value = "";
+    $("pfBadge").textContent = "＋"; $("pfBadge").style.background = "var(--badge-other)";
+    state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+    $("search").value = ""; $("sortSel").value = "new";
+    render();
+    toast("담았습니다 · " + PLATFORM[res.item.platform].label);
+    $("addUrl").focus();
+  }
+
+  function batchAdd(urls) {
+    var list = urls.map(function (u) { return String(u).trim(); }).filter(Boolean).slice(0, 50);
+    if (!list.length) return;
+    var added = 0, dup = 0;
+    list.forEach(function (u) {
+      var res = addItem({ url: u, tags: $("addTags").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean) }, { silent: true });
+      if (res.ok) added++; else dup++;
+    });
+    save();
+    state.view.limit = PAGE;
+    render();
+    $("addUrl").value = "";
+    toast(added + "개 담았습니다" + (dup ? " · 이미 담긴 " + dup + "개 건너뜀" : ""));
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg || "복사했습니다"); },
+        function () { fallbackCopy(text, okMsg); });
+    } else fallbackCopy(text, okMsg);
+  }
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(okMsg || "복사했습니다"); }
+    catch (e) { toast("복사하지 못했습니다. 코드를 직접 선택하세요.", null, 5000); }
+    ta.remove();
+  }
+
+  function debounce(fn, ms) {
+    var t;
+    return function (e) { clearTimeout(t); var ev = e; t = setTimeout(function () { fn(ev); }, ms); };
+  }
+
+  /* ---------------- url params / share target ---------------- */
+  function handleParams() {
+    var sp = new URLSearchParams(location.search);
+    var add = sp.get("add") || sp.get("url") || "";
+    var text = sp.get("text") || sp.get("body") || "";
+    var title = sp.get("title") || "";
+    if (!add && text) {
+      var m = text.match(/https?:\/\/[^\s]+/);
+      if (m) add = m[0];
+    }
+    if (!add) return;
+    if (text === add) text = "";
+    var res = addItem({ url: add, title: title, body: text }, { update: true });
+    state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+    save(); render();
+    if (res.ok) toast("공유한 링크를 담았습니다 · " + PLATFORM[res.item.platform].label);
+    else toast(res.reason);
+    try {
+      var clean = location.pathname;
+      history.replaceState(null, "", clean);
+    } catch (e) {}
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    load();
+    applyTheme();
+    bind();
+    render();
+    if (!state.items.length && !pref.seeded) seed(false);
+    handleParams();
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
