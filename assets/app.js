@@ -11,6 +11,7 @@
   /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
   var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
   var TG_SYNC_SOURCE = "telegram-sync-2026-12-11"; /* 텔레그램 '저장한 메시지'에서 모은 글·링크 */
+  var X_SYNC_SOURCE = "x-sync-2026-12-11"; /* X(@newrangx) '역사 > 북마크'에서 모은 북마크 */
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -813,6 +814,47 @@
       .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
   }
 
+  /* ---------------- x sync ---------------- */
+  /* data/x-bookmarks.json 을 버전당 한 번만 보드에 병합합니다.
+     X 계정(@newrangx)의 북마크를 직접 읽어 모은 목록입니다. */
+  function syncX(showToast) {
+    return fetch("data/x-bookmarks.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("x " + r.status); return r.json(); })
+      .then(function (data) {
+        var version = (data && data.version) || X_SYNC_SOURCE;
+        if (!pref.syncedVersions || typeof pref.syncedVersions !== "object") pref.syncedVersions = {};
+        if (pref.syncedVersions[version]) return null;
+        var rows = (data && Array.isArray(data.items)) ? data.items : [];
+        var added = 0, updated = 0;
+        rows.slice().reverse().forEach(function (r) {
+          if (!r || !r.url) return;
+          var key = normalizeUrl(r.url);
+          var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
+          /* 사용자가 직접 담은 항목은 건드리지 않고, 이 수집기가 넣은 항목만 갱신합니다. */
+          if (dup && String(dup.source || "").indexOf("x-sync-") !== 0) return;
+          var res = addItem({
+            url: r.url,
+            platform: "x",
+            author: r.author || "",
+            title: r.title || "",
+            body: r.body || "",
+            tags: r.tags || [],
+            createdAt: r.createdAt || null,
+            thumb: r.thumb || "",
+            source: X_SYNC_SOURCE
+          }, { silent: true, update: !!dup });
+          if (res.ok) { if (res.updated) updated++; else added++; }
+        });
+        pref.syncedVersions[version] = new Date().toISOString();
+        savePref(); save(); render();
+        if ((added || updated) && showToast) {
+          toast("X 북마크 " + (added + updated) + "건을 보드에 반영했습니다");
+        }
+        return { added: added, updated: updated };
+      })
+      .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
+  }
+
   /* ---------------- import ---------------- */
   function parseAny(text, name) {
     var trimmed = String(text || "").trim();
@@ -1229,6 +1271,7 @@
     render();
     syncLive(true);
     syncTelegram(true);
+    syncX(true);
     handleParams();
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {
