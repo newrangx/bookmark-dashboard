@@ -10,8 +10,9 @@
   var LIVE_SYNC_SOURCE = "live-sync-2026-12-11.3"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
   /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
   var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
-  var TG_SYNC_SOURCE = "telegram-sync-2026-12-11"; /* 텔레그램 '저장한 메시지'에서 모은 글·링크 */
+  var TG_SYNC_SOURCE = "telegram-sync-2026-12-11.2"; /* 텔레그램 '저장한 메시지' 중 링크가 있는 글만 */
   var X_SYNC_SOURCE = "x-sync-2026-12-11"; /* X(@newrangx) '역사 > 북마크'에서 모은 북마크 */
+  var IG318_SYNC_SOURCE = "ig-newr318-sync-2026-12-11"; /* 인스타 두 번째 계정(@newr318) '저장됨 > 모든 게시물' */
 
   var CATS = {
     A: "툴 튜토리얼", B: "로고·브랜딩", C: "PPT·발표자료", D: "디자인 레퍼런스",
@@ -66,10 +67,24 @@
       if (!Array.isArray(state.items)) state.items = [];
     } catch (e) { state.items = []; }
     migrateLegacySeed();
+    purgeTelegramTextMemos();
   }
 
-  /* 11/22 노션에서 가져온 옛 시드(470건)는 자동으로 올리지 않습니다.
-     이미 브라우저에 저장돼 있던 옛 시드만 한 번 걷어내고, 사용자가 직접 담은 항목은 그대로 둡니다. */
+  /* 11/22 노션에서 가져온 옛 시드(470건)는 자동으로 올리지 않습니다. */
+  /* 텔레그램 순수 텍스트 메모는 북마크가 아니라 메모장 용도라 보드에서 걷어냅니다.
+     링크가 있는 텔레그램 저장글과 사용자가 직접 담은 항목은 그대로 둡니다. */
+  function purgeTelegramTextMemos() {
+    var before = state.items.length;
+    state.items = state.items.filter(function (x) {
+      if (x.platform !== "telegram") return true;
+      if (String(x.url || "").trim()) return true;
+      var src = String(x.source || "");
+      return !(src.indexOf("telegram-sync-") === 0 || x.author === "내 저장글");
+    });
+    if (state.items.length !== before) save();
+    return before - state.items.length;
+  }
+
   function migrateLegacySeed() {
     /* 이전 버전 수집본(스레드 추천 피드 혼입)은 한 번 걷어냅니다. 사용자가 직접 담은 항목은 그대로 둡니다. */
     var beforePurge = state.items.length;
@@ -855,6 +870,50 @@
       .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
   }
 
+  /* ---------------- instagram newr318 sync ---------------- */
+  /* data/ig-newr318-bookmarks.json 을 버전당 한 번만 보드에 병합합니다.
+     인스타 두 번째 계정(@newr318)의 '저장됨 > 모든 게시물'에서 게시일 2025-12-11 이후 글만 모은 목록입니다. */
+  function syncIgNewr318(showToast) {
+    return fetch("data/ig-newr318-bookmarks.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("ig318 " + r.status); return r.json(); })
+      .then(function (data) {
+        var version = (data && data.version) || IG318_SYNC_SOURCE;
+        if (!pref.syncedVersions || typeof pref.syncedVersions !== "object") pref.syncedVersions = {};
+        if (pref.syncedVersions[version]) return null;
+        var rows = (data && Array.isArray(data.items)) ? data.items : [];
+        var added = 0, updated = 0;
+        var cutoff = Date.parse((data && data.cutoff ? data.cutoff + "T00:00:00+09:00" : "2025-12-11T00:00:00+09:00"));
+        rows.slice().reverse().forEach(function (r) {
+          if (!r || !r.url) return;
+          /* 최근 1년 이내 게시글만 보드에 올립니다. */
+          if (r.createdAt && Date.parse(r.createdAt) && Date.parse(r.createdAt) < cutoff) return;
+          var key = normalizeUrl(r.url);
+          var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
+          /* 사용자가 직접 담은 항목은 건드리지 않고, 이 수집기가 넣은 항목만 갱신합니다. */
+          if (dup && String(dup.source || "").indexOf("ig-newr318-sync-") !== 0) return;
+          var res = addItem({
+            url: r.url,
+            platform: r.platform || "instagram",
+            author: r.author || "",
+            title: r.title || "",
+            body: r.body || "",
+            tags: r.tags || [],
+            createdAt: r.createdAt || null,
+            thumb: r.image || "",
+            source: IG318_SYNC_SOURCE
+          }, { silent: true, update: !!dup });
+          if (res.ok) { if (res.updated) updated++; else added++; }
+        });
+        pref.syncedVersions[version] = new Date().toISOString();
+        savePref(); save(); render();
+        if ((added || updated) && showToast) {
+          toast("인스타 @newr318 저장글 " + (added + updated) + "건을 보드에 반영했습니다");
+        }
+        return { added: added, updated: updated };
+      })
+      .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
+  }
+
   /* ---------------- import ---------------- */
   function parseAny(text, name) {
     var trimmed = String(text || "").trim();
@@ -1272,6 +1331,7 @@
     syncLive(true);
     syncTelegram(true);
     syncX(true);
+    syncIgNewr318(true);
     handleParams();
     if ("serviceWorker" in navigator && location.protocol === "https:") {
       window.addEventListener("load", function () {

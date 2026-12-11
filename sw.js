@@ -1,5 +1,5 @@
 /* 오프라인에서도 열리도록 최소 캐시. 네트워크 우선, 실패 시 캐시. */
-var CACHE = "bmhub-v8";
+var CACHE = "bmhub-v9";
 var CORE = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png"];
 
 self.addEventListener("install", function (e) {

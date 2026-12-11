@@ -1,15 +1,15 @@
 {
- "version": "telegram-sync-2026-12-11",
+ "version": "telegram-sync-2026-12-11.2",
  "generatedAt": "2026-12-11T02:39:15+09:00",
  "source": "web.telegram.org Saved Messages (텔레그램 저장한 메시지)",
  "cutoff": "2025-12-11",
  "counts": {
-  "telegram": 108,
-  "total": 108
+  "telegram": 79,
+  "total": 79
  },
  "items": [
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/p/Dfq-wOuMNBc/",
    "author": "내 저장글",
@@ -23,7 +23,7 @@
    "mid": "45345"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@danieljungkue.shin/post/Dgv1MISk-zJ",
    "author": "내 저장글",
@@ -37,7 +37,7 @@
    "mid": "45344"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@choischoice2/post/Dgv5xCGE3QH",
    "author": "내 저장글",
@@ -51,21 +51,7 @@
    "mid": "45343"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "31 35",
-   "body": "",
-   "savedAt": "2026-12-10",
-   "createdAt": "2026-12-10T14:19:53+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45341"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/live_natepann/status/2130060780209119344",
    "author": "내 저장글",
@@ -80,7 +66,7 @@
    "mid": "45336"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/AventusXcom/status/2130251926407414266",
    "author": "내 저장글",
@@ -94,64 +80,7 @@
    "mid": "45335"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "**지금 바로 켜기 (cmd 실행)**",
-   "body": "**지금 바로 켜기 (cmd 실행)**\n1. 키보드 Win + R → cmd 입력 후 엔터\n2. 아래 한 줄 복사·붙여넣기 후 엔터\ncopyscrcpy --stay-awake --max-size 1600 --push-target=/sdcard/Download/---\n앞으로 더블클릭 1번으로 켜기 (스마트 앱 컨트롤 안 막힘)\n1. 바탕화면 빈 곳 우클릭 → 새로 만들기 → 바로 가기\n2. 위치 입력 칸에 위 명령어 한 줄(scrcpy --stay-awake ...) 그대로 붙여넣고 다음\n3. 이름에 피클 화면 적고 마침 → 앞으로 이 아이콘만 더블클릭하시면 됩니다!",
-   "savedAt": "2026-12-08",
-   "createdAt": "2026-12-08T18:10:12+09:00",
-   "tags": [
-    "AI·테크·앱",
-    "툴 튜토리얼"
-   ],
-   "mid": "45325"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "scrcpy --stay-awake --max-size 1600 --push-target=/sdcard/Download/",
-   "body": "",
-   "savedAt": "2026-12-08",
-   "createdAt": "2026-12-08T17:35:59+09:00",
-   "tags": [
-    "툴 튜토리얼"
-   ],
-   "mid": "45324"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "winget install --id Genymobile.scrcpy -e && scrcpy --stay-awake --max-size 1600 --push-t",
-   "body": "winget install --id Genymobile.scrcpy -e && scrcpy --stay-awake --max-size 1600 --push-target=/sdcard/Download/",
-   "savedAt": "2026-12-08",
-   "createdAt": "2026-12-08T17:33:05+09:00",
-   "tags": [
-    "툴 튜토리얼"
-   ],
-   "mid": "45323"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "@echo off",
-   "body": "@echo off\nscrcpy --stay-awake --max-size 1600 --push-target=/sdcard/Download/\npause",
-   "savedAt": "2026-12-08",
-   "createdAt": "2026-12-08T17:32:24+09:00",
-   "tags": [
-    "툴 튜토리얼"
-   ],
-   "mid": "45322"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/p/DgUfpApoybu/",
    "author": "내 저장글",
@@ -165,49 +94,7 @@
    "mid": "45320"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "4층 9시30분",
-   "body": "",
-   "savedAt": "2026-12-08",
-   "createdAt": "2026-12-08T01:37:16+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45315"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "신년인사 30p 부제 길이(공백 포함 14~16자, 1줄 명사형)에 맞춰, 간담회 19~25p 실제 내용 기준으로 정리했습니다. 바로 복사해 넣으시면 됩니다.",
-   "body": "신년인사 30p 부제 길이(공백 포함 14~16자, 1줄 명사형)에 맞춰, 간담회 19~25p 실제 내용 기준으로 정리했습니다. 바로 복사해 넣으시면 됩니다.\n- 01 성인 이행기에 초점을 맞춘 접근\n  보편적 이행 지원과 조기 개입\n- 02 아동부터 청년을 잇는 정책 접근\n  생애주기 연계와 부처 협업 강화\n- 03 사회 참여와 권한 부여\n  정책 설계·집행의 주체적 참여\n- 04 단기·중장기 핵심 이슈 및 제언\n  이행·연계·참여의 단계별 과제",
-   "savedAt": "2026-12-07",
-   "createdAt": "2026-12-07T05:41:16+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45303"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "샤이펄",
-   "body": "",
-   "savedAt": "2026-12-05",
-   "createdAt": "2026-12-05T20:19:14+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45293"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/playwork10",
    "author": "내 저장글",
@@ -221,7 +108,7 @@
    "mid": "45289"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://share.google/aimode/fwfsbGRSYhsmNg191",
    "author": "내 저장글",
@@ -235,7 +122,7 @@
    "mid": "45288"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/_choosit",
    "author": "내 저장글",
@@ -249,7 +136,7 @@
    "mid": "45284"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://choosit.kr/",
    "author": "내 저장글",
@@ -263,7 +150,7 @@
    "mid": "45283"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@kingjman_316/post/Dgh1hKmGBZs",
    "author": "내 저장글",
@@ -277,7 +164,7 @@
    "mid": "45282"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@todayagain.zip/post/DggY8pAH5Jd",
    "author": "내 저장글",
@@ -291,7 +178,7 @@
    "mid": "45280"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@figma_tutor/post/DggLhSXE-Td",
    "author": "내 저장글",
@@ -305,7 +192,7 @@
    "mid": "45279"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@rlarjsdnxx/post/Dgg5ck0kqxe",
    "author": "내 저장글",
@@ -319,93 +206,7 @@
    "mid": "45278"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "## 글반장 블로그 포스팅 초안",
-   "body": "##  글반장 블로그 포스팅 초안\n### 제목\n사회생활에 섬세함보다 필요한 세 가지\n### 부제\n잘하려는 마음보다 질기게 버티는 태도에 대하여\n### 본문\n\"사회인에게 필요한 것은 '섬세함'이 아닙니다.\n'빨리 잊어버리기', '뻔뻔해지기', '포기하기' 세 가지입니다.\n부디 질기게 버텨내시길 바랍니다.\"\n- 트위터, @paya_paya_kun -\n일을 잘해 내고 싶은 마음이 클수록 사소한 실수나 타인의 말투 하나에도 마음이 오래 머물곤 합니다. 섬세함은 좋은 결과를 만드는 장점이 되기도 하지만, 매일 이어지는 사회생활에서는 오히려 스스로를 쉽게 지치게 만듭니다.\n그래서 때로는 '빨리 잊어버리기', '뻔뻔해지기', '포기하기'가 필요합니다. 이미 지난 일에 미련을 두지 않고, 완벽하지 않아도 필요한 만큼만 챙겨 넘어가며, 내 영역 밖의 일에는 적당히 선을 그을 줄 아는 태도입니다.\n거창한 재능보다 중요한 것은 오늘 하루를 무사히 건너는 힘입니다. 스스로를 너무 세세하게 몰아세우지 말고, 조금 무뎌진 마음으로 오래 버텨내시길 바랍니다.\n#글반장 #오늘의문장 #사회생활 #직장인명언 #멘탈관리 #버티는힘\n[다듬기](prompt:이 글반장 블로그 초안을 조금 더 짧고 담백하게 다듬어 줘.) [이미지 만들기](prompt:이 문장에 어울리는 1080×1440 블로그용 배경 이미지를 만들어 줘.)",
-   "savedAt": "2026-12-05",
-   "createdAt": "2026-12-05T02:48:20+09:00",
-   "tags": [
-    "인생 문장·명언",
-    "업무·콘텐츠"
-   ],
-   "mid": "45277"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "## 글반장 네이버 블로그 초안",
-   "body": "##  글반장 네이버 블로그 초안\n### 박범신 〈산다는 것은〉\n### 제목\n모두가 에베레스트에 오를 필요는 없다\n### 부제\n남의 기준이 아닌 나만의 봉우리를 찾는 일에 대하여\n### 본문\n중요한 것은 ‘나의 정상’이다.\n삶에서, 모든 이가 다 에베레스트에 오를 수는 없다.\n세상엔 얼마나 많은 봉우리가 있는가.\n- 박범신, 〈산다는 것은〉\n---\n주변에서 흔히 말하는 성공의 기준을 따라가다 보면, 정작 내가 어디쯤 와 있는지 놓치기 쉽습니다. 남들이 다 오르는 높고 거창한 산을 기준으로 삼는 순간, 지금 내가 걷고 있는 길은 괜히 작고 보잘것없어 보이곤 합니다.\n하지만 산의 높이가 곧 삶의 가치는 아닙니다. 남의 속도에 맞춰 무리하게 큰 산을 오르기보다, 지금 나에게 맞는 봉우리를 하나 정하고 내 보폭대로 오르는 편이 훨씬 단단합니다.\n오늘 하루도 남의 기준과 비교하느라 지치기보다, 내가 오르고 싶은 나만의 정상을 차분히 그려 보는 시간이 되었으면 합니다.\n---\n#글반장 #오늘의문장 #박범신 #산다는것은 #좋은글 #짧은글귀 #인생문장 #나의정상\n[다듬기 요청](prompt:방금 작성한 박범신 문장 블로그 포스팅을 조금 더 다듬어 주세요.) [이미지 만들기](prompt:방금 작성한 박범신 문장 네이버 포스팅에 어울리는 1080x1440 배경 이미지를 만들어 주세요.)",
-   "savedAt": "2026-12-04",
-   "createdAt": "2026-12-04T12:46:39+09:00",
-   "tags": [
-    "인생 문장·명언",
-    "업무·콘텐츠"
-   ],
-   "mid": "45275"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "기타 궁금하신 점이나 의견이 있으면 중원구 총무과 기획감사팀(031-729-6031)으로 연락하여 주시면 성심성의껏 답변하여 드리겠습니다. 끝.",
-   "body": "기타 궁금하신 점이나 의견이 있으면 중원구 총무과 기획감사팀(031-729-6031)으로 연락하여 주시면 성심성의껏 답변하여 드리겠습니다.  끝.",
-   "savedAt": "2026-12-01",
-   "createdAt": "2026-12-01T18:02:30+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45252"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "4. 기타 문의사항이 있으신 경우 성남도시개발공사 견인거주자팀 (031-725-9441)에게 연락 주시면 친절히 안내해 드리도록 하겠습니다.",
-   "body": "4. 기타 문의사항이 있으신 경우 성남도시개발공사 견인거주자팀 (031-725-9441)에게 연락 주시면 친절히 안내해 드리도록 하겠습니다.\n   감사합니다.",
-   "savedAt": "2026-12-01",
-   "createdAt": "2026-12-01T18:02:07+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45251"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "오아시스펄",
-   "body": "",
-   "savedAt": "2026-12-01",
-   "createdAt": "2026-12-01T17:35:28+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45250"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "퍼플 - 맛있는 베리계열에 슈가필터도 절묘함",
-   "body": "퍼플 - 맛있는 베리계열에 슈가필터도 절묘함\n블랙퍼플 - 퍼플의 멘솔 강화 버전인데 향이 잘 빠짐",
-   "savedAt": "2026-12-01",
-   "createdAt": "2026-12-01T17:32:59+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45249"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/reel/DgNDei2paOV/",
    "author": "내 저장글",
@@ -419,7 +220,7 @@
    "mid": "45234"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/reel/Df69k-rNZZw/",
    "author": "내 저장글",
@@ -433,21 +234,7 @@
    "mid": "45228"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "편의점 물건 사자마자 잃어버림. 멍청비용이다",
-   "body": "",
-   "savedAt": "2026-11-28",
-   "createdAt": "2026-11-28T06:31:00+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45227"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/reel/DgESB3DO98F/",
    "author": "내 저장글",
@@ -461,22 +248,7 @@
    "mid": "45224"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "앱인토스 콘솔에 올리는 순서",
-   "body": "앱인토스 콘솔(https://apps-in-toss.toss.im)에 올리는 순서입니다.\n1. 콘솔 로그인 & 워크스페이스\n토스 비즈니스 회원으로 로그인하고 워크스페이스를 만듭니다(본인 명의 토스 앱·만 19세 이상 필요).\n2. **앱 등록 (+ 등록하기)**\n- 앱 이름: 글반장 (영문명 예: Geulbanjang)\n- appName: 반드시 **banjang** 입력 (등록 후 변경 불가)\n- 앱 유형: 비게임\n3. 앱 출시 정보 & 파일 업로드\n- 앱 번들: 방금 드린 banjang.ait 업로드\n- 앱 로고: 준비하신 600×600px PNG(배경색 필수, 투명·둥근 모서리 불가) 업로드\n- 부제·상세 설명·카테고리: 부제는 느낌표 없이 짧게, 상세 설명은 '접속 → 문장 검색 → 비슷한/반대 문장 읽기' 흐름으로 적고 고객문의 이메일(hi@newr.kr 등) 입력\n4. 토스앱 QR 테스트 (필수)\n번들 업로드 후 우측 토스앱 테스트 버튼을 눌러 나오는 QR을 본인 토스 앱으로 스캔합니다. 화면, 뒤로가기, 닫기, 문장 상세 열림을 최소 1회 이상 확인해야 검토 요청이 열립니다.\n5. 검토 요청 → 출시\n테스트 후 검토 요청하기를 누르면 영업일 3~7일 내 심사 결과가 오고, 승인 후 버전 내역에서 출시하기를 누르면 바로 반영됩니다.\n참고로 단순 출시 자체는 사업자 등록 전에도 가능하고, 나중에 인앱 광고 수익이 5,000원 넘거나 토스 로그인·결제를 붙일 때 워크스페이스 내 정보에서 사업자등록증을 올리시면 됩니다. 진행하다 막히는 화면 있으면 캡처해서 보내주세요!",
-   "savedAt": "2026-11-27",
-   "createdAt": "2026-11-27T12:21:34+09:00",
-   "tags": [
-    "AI·테크·앱",
-    "업무·콘텐츠"
-   ],
-   "mid": "45220"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/reel/DeUDjhTgY3Q/",
    "author": "내 저장글",
@@ -490,7 +262,7 @@
    "mid": "45215"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/HUUK72670323/status/2125140918915543272",
    "author": "내 저장글",
@@ -504,7 +276,7 @@
    "mid": "45196"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://newrangx.github.io/banjang/",
    "author": "내 저장글",
@@ -519,7 +291,7 @@
    "mid": "45194"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/offtherecord26/status/2124847501983522995",
    "author": "내 저장글",
@@ -533,7 +305,7 @@
    "mid": "45178"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/Naiknelofar788/status/2124723328414048351",
    "author": "내 저장글",
@@ -547,49 +319,7 @@
    "mid": "45175"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "픽클 공유 첨부",
-   "body": "content://com.pickle.client.attachment-capture/chat-files/7df987baa6ee29d64f7a160920e3743963c359c9831cbdcb10838b9b8e108c8a/%EA%B8%80%EB%B0%98%EC%9E%A5_%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C_%EB%B7%B0%EC%96%B4.html",
-   "savedAt": "2026-11-22",
-   "createdAt": "2026-11-22T23:53:23+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45169"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "픽클 공유 첨부",
-   "body": "content://com.pickle.client.attachment-capture/chat-files/7df987baa6ee29d64f7a160920e3743963c359c9831cbdcb10838b9b8e108c8a/%EA%B8%80%EB%B0%98%EC%9E%A5_%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C_%EB%B7%B0%EC%96%B4.html",
-   "savedAt": "2026-11-22",
-   "createdAt": "2026-11-22T23:51:24+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45168"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "한도 다 쓰셨을 때도 퀄리티 안 떨어지게 쓰시려면, 제미나이 답을 그대로 뮤즈에 붙여 넣고 \"근거 수치 없는 거랑 모순된 거 반려해서 다시 짚어 줘\" 하고 서",
-   "body": "한도 다 쓰셨을 때도 퀄리티 안 떨어지게 쓰시려면, 제미나이 답을 그대로 뮤즈에 붙여 넣고 \"근거 수치 없는 거랑 모순된 거 반려해서 다시 짚어 줘\" 하고 서로 검수만 시켜 두세요. 그리고 새벽 4시 지나서 저한테 \"이거 최종 정리해서 드라이브 올려 줘\" 하시면 한도 거의 안 쓰고 똑같이 마감해 드릴 수 있어요.",
-   "savedAt": "2026-11-22",
-   "createdAt": "2026-11-22T11:10:47+09:00",
-   "tags": [
-    "AI·테크·앱"
-   ],
-   "mid": "45161"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.clien.net/service/board/use/19294457",
    "author": "내 저장글",
@@ -603,7 +333,7 @@
    "mid": "45142"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://longblack.co/selection/35",
    "author": "내 저장글",
@@ -617,35 +347,7 @@
    "mid": "45110"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "꿈 물건 찾으러 가는 길 지름길로 가기 위해 담을 넘음.",
-   "body": "꿈 물건 찾으러 가는 길 지름길로 가기 위해 담을 넘음. \n같이 멈어온 효명 걸림. 나는 끝가지 숨음. 교실에서 날 찾아오지만 모른첟함. \n결국 킬러가와서 걸림. 진술서 작성하며 내ㅜ피해가 큼. \n잡혀가기 전 학교 친구들 보이고 성시경에게 넌 어더냐 물어보니ㅜ자기는 끝까지 순기겠다람. .ㅡ결국 걸림. 불편항 마음 계속 남음. 손해 더 커짐.",
-   "savedAt": "2026-11-14",
-   "createdAt": "2026-11-14T06:36:18+09:00",
-   "tags": [
-    "텔레그램 메모"
-   ],
-   "mid": "45109"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "그는 숱한 실패 끝에 찾아낸 ‘자신의 원칙’을 책 『더 시스템』에 담았습니다. 이 책은 2013년 미국에서 출간돼 아마존과 뉴욕타임스 베스트셀러에 올랐어요.",
-   "body": "그는 숱한 실패 끝에 찾아낸 ‘자신의 원칙’을 책 『더 시스템』에 담았습니다. 이 책은 2013년 미국에서 출간돼 아마존과 뉴욕타임스 베스트셀러에 올랐어요. 한국에서도 스테디셀러로 지금까지 사람들에게 읽히고 있죠. \n책에서 저자는 이렇게 주장합니다.\n“패자는 목표를 설계하고, 승자는 시스템을 만든다.”_8p",
-   "savedAt": "2026-11-14",
-   "createdAt": "2026-11-14T06:34:15+09:00",
-   "tags": [
-    "인생 문장·명언"
-   ],
-   "mid": "45108"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.tiktok.com/@pyz3518/photo/7675874874207882504",
    "author": "내 저장글",
@@ -659,21 +361,7 @@
    "mid": "45083"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "안녕하세요.",
-   "body": "안녕하세요.\n12월 정기연주회 준비에 따른 추가 연습 및 동계 방학 일정 안내드립니다.\n● 12월 추가 전체 연습\n- 날짜: 12월 8일(화), 10일(목), 15일(화), 17일(목)\n- 시간: 오후 5시 ~ 8시\n- 대상: 전 단원\n● 동계 방학\n- 기간: 12월 21일(월) ~ 2027년 1월 2일(토)\n- 약 2주간\n추가 연습 일정에 맞춰 미리 일정 조정 부탁드립니다.\n감사합니다.",
-   "savedAt": "2026-11-10",
-   "createdAt": "2026-11-10T18:17:25+09:00",
-   "tags": [
-    "가족·일정"
-   ],
-   "mid": "45071"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/_choosit",
    "author": "내 저장글",
@@ -687,7 +375,7 @@
    "mid": "45061"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/Ciri_ai/status/2113501433471656120",
    "author": "내 저장글",
@@ -701,7 +389,7 @@
    "mid": "45035"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://share.google/aimode/wZqoEN0hvmdItu2gt",
    "author": "내 저장글",
@@ -715,7 +403,7 @@
    "mid": "45034"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://cnicreative.com/bbs/board.php?bo_table=portfolio1",
    "author": "내 저장글",
@@ -729,21 +417,7 @@
    "mid": "45033"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "제 머릿속에는 ‘실패’라는 개념 자체가 없습니다. 단지 ‘불편한 상황’이 있을 뿐이에요. 오로지 ‘어떻게 넘어설 것인가’를 생각해 왔습니다.”",
-   "body": "제 머릿속에는 ‘실패’라는 개념 자체가 없습니다. 단지 ‘불편한 상황’이 있을 뿐이에요. 오로지 ‘어떻게 넘어설 것인가’를 생각해 왔습니다.”\n_타츠노 이사무 몽벨 대표, 2025년 8월 x트렌드 인터뷰에서",
-   "savedAt": "2026-11-03",
-   "createdAt": "2026-11-03T09:12:08+09:00",
-   "tags": [
-    "인생 문장·명언"
-   ],
-   "mid": "45011"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@kimjungh111/post/DfP89GhE3ez",
    "author": "내 저장글",
@@ -757,7 +431,7 @@
    "mid": "45010"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/reel/DfCRraGyaBK/",
    "author": "내 저장글",
@@ -771,7 +445,7 @@
    "mid": "44998"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@pjh2830/post/DfMIdJfoEBo",
    "author": "내 저장글",
@@ -785,7 +459,7 @@
    "mid": "44996"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@backroom2606/post/DfLvCmBEiyo",
    "author": "내 저장글",
@@ -799,7 +473,7 @@
    "mid": "44995"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@ai_margin_/post/DfMtO1Mm_iF",
    "author": "내 저장글",
@@ -813,7 +487,7 @@
    "mid": "44994"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@prof.hong.ai/post/DfL8zvrASxG",
    "author": "내 저장글",
@@ -827,7 +501,7 @@
    "mid": "44992"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@_leejoy_o/post/DfEYjyaGIC-",
    "author": "내 저장글",
@@ -841,7 +515,7 @@
    "mid": "44967"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.clien.net/service/board/lecture/19283423",
    "author": "내 저장글",
@@ -855,49 +529,7 @@
    "mid": "44939"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "사랑이 방에 가습기를 들으러 갔다가, 이런 건 이제 직접 했으면 좋겠다는 말",
-   "body": "",
-   "savedAt": "2026-10-27",
-   "createdAt": "2026-10-27T23:23:16+09:00",
-   "tags": [
-    "가족·일정"
-   ],
-   "mid": "44938"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "옥수수 180도 5분? 헷갈림",
-   "body": "옥수수 180도 5분? 헷갈림\n콩, 양배추 160도 5분? 헷갈림",
-   "savedAt": "2026-10-26",
-   "createdAt": "2026-10-26T15:43:29+09:00",
-   "tags": [
-    "살림·요리"
-   ],
-   "mid": "44922"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "떡갈비 3판 1세트",
-   "body": "떡갈비 3판 1세트\n연어 쟁반으로 이동\n감자 3개 1세트\n치킨 3개 1세트",
-   "savedAt": "2026-10-20",
-   "createdAt": "2026-10-20T19:24:33+09:00",
-   "tags": [
-    "살림·요리"
-   ],
-   "mid": "44872"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/gwamoleipstop/status/2112386945376739370",
    "author": "내 저장글",
@@ -911,7 +543,7 @@
    "mid": "44871"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://naver.me/G9UgRVyG",
    "author": "내 저장글",
@@ -925,7 +557,7 @@
    "mid": "44866"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://gift.kakao.com/giftbox/inbox/detail/3497315116",
    "author": "내 저장글",
@@ -939,7 +571,7 @@
    "mid": "44860"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://share.google/JJh7qASJCrfPT0s39",
    "author": "내 저장글",
@@ -953,21 +585,7 @@
    "mid": "44857"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "당근 170도 10분",
-   "body": "",
-   "savedAt": "2026-10-17",
-   "createdAt": "2026-10-17T14:13:50+09:00",
-   "tags": [
-    "살림·요리"
-   ],
-   "mid": "44842"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/azed_ai/status/2110324004523515947",
    "author": "내 저장글",
@@ -981,7 +599,7 @@
    "mid": "44829"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://blog.naver.com/ahalinux/223831876525",
    "author": "내 저장글",
@@ -996,7 +614,7 @@
    "mid": "44791"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://longblack.co/",
    "author": "내 저장글",
@@ -1011,7 +629,7 @@
    "mid": "44762"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/0629lan/status/2106031175093604828",
    "author": "내 저장글",
@@ -1025,7 +643,7 @@
    "mid": "44753"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://ohou.se/competitions/1052",
    "author": "내 저장글",
@@ -1039,7 +657,7 @@
    "mid": "44749"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@jinoo_life/post/DeCGcK6lGv9",
    "author": "내 저장글",
@@ -1053,7 +671,7 @@
    "mid": "44732"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@ckarch.log/post/DeB1U2wmc_d",
    "author": "내 저장글",
@@ -1067,7 +685,7 @@
    "mid": "44731"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://gemini.google.com/share/e598ed8be2c2",
    "author": "내 저장글",
@@ -1081,7 +699,7 @@
    "mid": "44728"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/DeepDive_KR/status/2105861729263686084",
    "author": "내 저장글",
@@ -1095,7 +713,7 @@
    "mid": "44725"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/yue9/status/2105542281650749732",
    "author": "내 저장글",
@@ -1109,7 +727,7 @@
    "mid": "44724"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/Promptwhat/status/2106006916665372872",
    "author": "내 저장글",
@@ -1123,7 +741,7 @@
    "mid": "44722"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/Taaruk_/status/2105945563040796764",
    "author": "내 저장글",
@@ -1137,7 +755,7 @@
    "mid": "44713"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@formula.lab_/post/Dd395YuCZ-W",
    "author": "내 저장글",
@@ -1151,7 +769,7 @@
    "mid": "44685"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/n___amoo11/status/2103843139937259743",
    "author": "내 저장글",
@@ -1165,7 +783,7 @@
    "mid": "44672"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/uhzu/status/2102667091010847121",
    "author": "내 저장글",
@@ -1179,7 +797,7 @@
    "mid": "44666"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.ehyundai.com/mobile/culture/ct_01_01_01_01.do",
    "author": "내 저장글",
@@ -1194,7 +812,7 @@
    "mid": "44610"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@moa_onoff/post/Dc2w0momWRS",
    "author": "내 저장글",
@@ -1208,7 +826,7 @@
    "mid": "44518"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/xiaoxiaodong01/status/2095343081440911751",
    "author": "내 저장글",
@@ -1222,7 +840,7 @@
    "mid": "44506"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.clien.net/service/board/use/19256835",
    "author": "내 저장글",
@@ -1237,7 +855,7 @@
    "mid": "44492"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://mlbpark.donga.com/mp/b.php?id=202608130117923886",
    "author": "내 저장글",
@@ -1252,7 +870,7 @@
    "mid": "44351"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://dvdprime.com/g2/bbs/board.php?bo_table=comm&wr_id=33402172",
    "author": "내 저장글",
@@ -1267,7 +885,7 @@
    "mid": "44345"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://wasdy.co.kr/",
    "author": "내 저장글",
@@ -1282,7 +900,7 @@
    "mid": "43725"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/p/DYGueO7DMFj/",
    "author": "내 저장글",
@@ -1296,7 +914,7 @@
    "mid": "43569"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://linktr.ee/zeropointtrail",
    "author": "내 저장글",
@@ -1310,7 +928,7 @@
    "mid": "43555"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://smartstore.naver.com/2c2",
    "author": "내 저장글",
@@ -1324,7 +942,7 @@
    "mid": "43537"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://smartstore.naver.com/boms90/products/11810753489",
    "author": "내 저장글",
@@ -1338,7 +956,7 @@
    "mid": "43513"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@slf_comfort/post/DX3FMg2EjFh",
    "author": "내 저장글",
@@ -1352,7 +970,7 @@
    "mid": "43464"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@wealthinstinct_kr/post/DXqNUycFL6P",
    "author": "내 저장글",
@@ -1366,7 +984,7 @@
    "mid": "43415"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/p/DW8qVjpEyAt/",
    "author": "내 저장글",
@@ -1380,7 +998,7 @@
    "mid": "43370"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://dvdprime.com/g2/bbs/board.php?bo_table=comm&wr_id=32341448",
    "author": "내 저장글",
@@ -1395,7 +1013,7 @@
    "mid": "43366"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://x.com/i/status/2034255532656398429",
    "author": "내 저장글",
@@ -1410,7 +1028,7 @@
    "mid": "42999"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@chris__founder/post/DV-yDzakUB0",
    "author": "내 저장글",
@@ -1424,7 +1042,7 @@
    "mid": "42985"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@anavoda.kr/post/DV-ysB9Eebp",
    "author": "내 저장글",
@@ -1438,7 +1056,7 @@
    "mid": "42984"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@jialy_log/post/DV_K_Tcj83f",
    "author": "내 저장글",
@@ -1452,7 +1070,7 @@
    "mid": "42983"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@artmath/post/DV-rpvoj0sS",
    "author": "내 저장글",
@@ -1466,7 +1084,7 @@
    "mid": "42982"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.threads.com/@figma/post/DVgczMJjJDL",
    "author": "내 저장글",
@@ -1480,21 +1098,7 @@
    "mid": "42981"
   },
   {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "명함 디자인.jpg",
-   "body": "명함 디자인.jpg\n  760 KB / 760 KB",
-   "savedAt": "2026-03-06",
-   "createdAt": "2026-03-06T23:19:52+09:00",
-   "tags": [
-    "디자인 레퍼런스"
-   ],
-   "mid": "42893"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://www.instagram.com/reel/DTAKP5PkrRU/",
    "author": "내 저장글",
@@ -1508,7 +1112,7 @@
    "mid": "42210"
   },
   {
-   "source": "telegram-sync-2026-12-11",
+   "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
    "url": "https://blog.naver.com/kangsj1019",
    "author": "내 저장글",
@@ -1520,20 +1124,7 @@
     "인생 문장·명언"
    ],
    "mid": "41999"
-  },
-  {
-   "source": "telegram-sync-2026-12-11",
-   "platform": "telegram",
-   "url": "",
-   "author": "내 저장글",
-   "title": "백자 코발트 청화 영조 궁중의례용 항아리 용준 제외하거 안료사용 금지",
-   "body": "",
-   "savedAt": "2026-01-18",
-   "createdAt": "2026-01-18T11:10:00+09:00",
-   "tags": [
-    "디자인 레퍼런스"
-   ],
-   "mid": "41975"
   }
- ]
+ ],
+ "note": "링크가 있는 저장 메시지만 담았습니다. 순수 텍스트 메모 29건은 사용자 지시(2026-12-11)로 제외했습니다."
 }
