@@ -22,16 +22,16 @@
   };
 
   var PLATFORM = {
-    instagram: { label: "Instagram", short: "IG", color: "var(--badge-ig)" },
-    threads: { label: "Threads", short: "TH", color: "var(--badge-th)" },
-    x: { label: "X", short: "X", color: "var(--badge-x)" },
-    telegram: { label: "Telegram", short: "TG", color: "var(--badge-tg)" },
+    instagram: { label: "인스타그램", short: "인스타그램", color: "var(--badge-ig)" },
+    threads: { label: "스레드", short: "스레드", color: "var(--badge-th)" },
+    x: { label: "트위터", short: "트위터", color: "var(--badge-x)" },
+    telegram: { label: "텔레그램", short: "텔레그램", color: "var(--badge-tg)" },
     other: { label: "기타", short: "＋", color: "var(--badge-other)" }
   };
 
   var state = {
     items: [],
-    view: { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE },
+    view: { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE, showRead: false },
     todayId: null
   };
 
@@ -99,6 +99,13 @@
     savePref();
     if (state.items.length !== before) save();
   }
+  /* 보관함을 없앴다. 예전 저장본의 'archived'는 읽음으로 옮긴다. */
+  function migrateArchive() {
+    var changed = false;
+    state.items.forEach(function (x) { if (x.status === "archived") { x.status = "read"; changed = true; } });
+    if (changed) save();
+  }
+
   function save() {
     try {
       localStorage.setItem(LS_ITEMS, JSON.stringify(state.items));
@@ -114,7 +121,7 @@
     } catch (e) { /* ignore */ }
   }
 
-  var pref = { theme: "system", seeded: false, legacySeedPurged: false, syncedVersions: {} };
+  var pref = { theme: "light", seeded: false, legacySeedPurged: false, syncedVersions: {} };
   try { pref = Object.assign(pref, JSON.parse(localStorage.getItem(LS_PREF) || "{}")); } catch (e) {}
 
   /* ---------------- url helpers ---------------- */
@@ -203,7 +210,7 @@
       title: title,
       body: body,
       tags: tags,
-      status: o.status === "read" || o.status === "archived" ? o.status : "unread",
+      status: o.status === "read" || o.status === "archived" ? "read" : "unread",
       fav: !!o.fav,
       thumb: o.thumb || "",
       createdAt: o.createdAt || null,
@@ -239,9 +246,9 @@
     if (v.platform !== "all" && item.platform !== v.platform) return false;
     if (v.status === "unread" && item.status !== "unread") return false;
     if (v.status === "read" && item.status !== "read") return false;
+    /* 읽은 글은 기본 목록에서 숨긴다. '읽은 글 보기'를 켜면 다시 나온다. */
+    if (item.status === "read" && v.status !== "read" && !v.showRead) return false;
     if (v.status === "fav" && !item.fav) return false;
-    if (v.status === "archived" && item.status !== "archived") return false;
-    if (v.status !== "archived" && item.status === "archived") return false;
     if (v.tag && !(item.tags || []).includes(v.tag)) return false;
     if (v.q) {
       var q = v.q.toLowerCase();
@@ -272,6 +279,8 @@
 
   /* ---------------- render ---------------- */
   function render() {
+    if ($("showReadBtn")) $("showReadBtn").setAttribute("aria-pressed", String(!!state.view.showRead));
+    if ($("showReadChk")) $("showReadChk").checked = !!state.view.showRead;
     renderTop();
     renderPlatforms();
     renderStatusChips();
@@ -293,9 +302,9 @@
     host.innerHTML = "";
     var defs = [
       { key: "all", label: "전체", color: "var(--accent)" },
-      { key: "instagram", label: "인스타", color: PLATFORM.instagram.color },
+      { key: "instagram", label: "인스타그램", color: PLATFORM.instagram.color },
       { key: "threads", label: "스레드", color: PLATFORM.threads.color },
-      { key: "x", label: "X", color: PLATFORM.x.color },
+      { key: "x", label: "트위터", color: PLATFORM.x.color },
       { key: "telegram", label: "텔레그램", color: PLATFORM.telegram.color }
     ];
     // 전체 타일은 별도 컨트롤로 두고, 수집한 플랫폼만 노출
@@ -327,11 +336,9 @@
     host.innerHTML = "";
     var count = function (fn) { return state.items.filter(fn).length; };
     var defs = [
-      { key: "all", label: "전체", n: state.items.filter(function (x) { return x.status !== "archived"; }).length },
+      { key: "all", label: "전체", n: state.items.length },
       { key: "unread", label: "안 읽음", n: count(function (x) { return x.status === "unread"; }) },
-      { key: "read", label: "읽음", n: count(function (x) { return x.status === "read"; }) },
-      { key: "fav", label: "즐겨찾기", n: count(function (x) { return !!x.fav; }) },
-      { key: "archived", label: "보관함", n: count(function (x) { return x.status === "archived"; }) }
+      { key: "fav", label: "즐겨찾기", n: count(function (x) { return !!x.fav; }) }
     ];
     defs.forEach(function (d) {
       var b = el("button", "chip");
@@ -367,8 +374,8 @@
   function renderTags() {
     var host = $("tagChips");
     host.innerHTML = "";
-    var tags = tagCounts().slice(0, 10);
-    $("tagTotal").textContent = tagCounts().length + "종";
+    var tags = tagCounts().slice(0, 14);
+    if ($("tagHelper")) $("tagHelper").textContent = tagCounts().length + "종";
     tags.forEach(function (t) {
       var b = el("button", "chip tag");
       b.type = "button";
@@ -382,29 +389,15 @@
       });
       host.appendChild(b);
     });
-    var cloud = $("tagCloud");
-    cloud.innerHTML = "";
-    tagCounts().slice(0, 16).forEach(function (t) {
-      var b = el("button", "chip tag");
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(state.view.tag === t[0]));
-      b.appendChild(el("span", null, t[0] + " " + t[1]));
-      b.addEventListener("click", function () {
-        state.view.tag = state.view.tag === t[0] ? null : t[0];
-        state.view.limit = PAGE;
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      cloud.appendChild(b);
-    });
   }
 
   function renderFilterSummary() {
     var v = state.view;
     var bits = [];
     bits.push(v.platform === "all" ? "모든 플랫폼" : PLATFORM[v.platform].label);
-    var st = { all: "전체", unread: "안 읽음", read: "읽음", fav: "즐겨찾기", archived: "보관함" }[v.status];
+    var st = { all: "전체", unread: "안 읽음", read: "읽음", fav: "즐겨찾기" }[v.status] || "전체";
     bits.push(st);
+    if (v.showRead && v.status !== "read") bits.push("읽은 글 포함");
     if (v.tag) bits.push("#" + v.tag);
     if (v.q) bits.push('"' + v.q + '"');
     $("filterSummary").textContent = bits.join(" · ");
@@ -418,7 +411,6 @@
     var badge = el("span", "badge " + item.platform, PLATFORM[item.platform].short);
     badge.title = PLATFORM[item.platform].label;
     head.appendChild(badge);
-    head.appendChild(el("span", "who", item.author || PLATFORM[item.platform].label));
     head.appendChild(el("span", "date", item.createdAt ? fmtDate(item.createdAt) : ""));
     c.appendChild(head);
 
@@ -465,11 +457,6 @@
     tools.appendChild(toolBtn(SVG.star, "즐겨찾기", item.fav, function () {
       item.fav = !item.fav; save(); render();
     }, "fav"));
-    tools.appendChild(toolBtn(SVG.box, item.status === "archived" ? "보관함에서 꺼내기" : "보관함으로", item.status === "archived", function () {
-      item.status = item.status === "archived" ? "read" : "archived";
-      save(); render();
-      toast(item.status === "archived" ? "보관함으로 옮겼습니다" : "보관함에서 꺼냈습니다");
-    }, ""));
     if (item.url) {
       var ext = el("a", "tool", null);
       ext.href = item.url; ext.target = "_blank"; ext.rel = "noopener noreferrer";
@@ -504,8 +491,24 @@
   }
 
   function markRead(item, read) {
-    item.status = read ? "read" : "unread";
-    save(); render();
+    var before = item.status;
+    var willVanish = read && before !== "read" && !state.view.showRead && state.view.status !== "read";
+    var apply = function () {
+      item.status = read ? "read" : "unread";
+      save(); render();
+      if (willVanish) {
+        toast("읽음으로 넘겼습니다", function () {
+          item.status = before; save(); render();
+        }, 5000);
+      }
+    };
+    var cardEl = willVanish ? document.querySelector('.card[data-id="' + item.id + '"]') : null;
+    if (cardEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cardEl.classList.add("is-removing");
+      setTimeout(apply, 180);
+      return;
+    }
+    apply();
   }
 
   function removeItem(item) {
@@ -636,14 +639,13 @@
     $("statTotal").textContent = total;
     $("statUnread").textContent = state.items.filter(function (x) { return x.status === "unread"; }).length;
     $("statFav").textContent = state.items.filter(function (x) { return !!x.fav; }).length;
-    $("statArchived").textContent = state.items.filter(function (x) { return x.status === "archived"; }).length;
     var bytes = new Blob([JSON.stringify(state.items)]).size;
     $("statSize").textContent = bytes > 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
   }
 
   function pickToday() {
     var pool = state.items.filter(function (x) {
-      return x.status !== "archived" && x.id !== state.todayId;
+      return x.id !== state.todayId;
     });
     var fav = pool.filter(function (x) { return x.fav; });
     var unread = pool.filter(function (x) { return x.status === "unread" && x.body; });
@@ -657,7 +659,7 @@
     if (!host) return;
     host.innerHTML = "";
     var item = state.items.find(function (x) { return x.id === state.todayId; });
-    if (!item || item.status === "archived") { item = pickToday(); state.todayId = item ? item.id : null; }
+    if (!item) { item = pickToday(); state.todayId = item ? item.id : null; }
     if (!item) {
       var e = el("div", "empty", "담긴 북마크가 생기면 여기서 하나씩 다시 읽습니다.");
       host.appendChild(e);
@@ -1205,7 +1207,7 @@
     });
     $("pfBadge").style.cursor = "default";
     $("resetBtn").addEventListener("click", function () {
-      state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+      state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE, showRead: false };
       $("search").value = ""; $("sortSel").value = "new";
       render();
     });
@@ -1248,6 +1250,67 @@
       copyText($("bmCode").textContent, "북마크렛 코드를 복사했습니다");
     });
     $("settingsBtn").addEventListener("click", function () { openDlg($("settingsDlg")); });
+
+    /* 지금 북마크 다시 가져오기 — 요청 문구를 복사한다. */
+    var REFRESH_TEXT = "[북마크 새로고침] 북마크 보드(bookmark-dashboard)에 지금 시점 기준으로 새 저장 글을 다시 모아 반영해 줘.\n" +
+      "대상: 인스타그램 저장됨(@newr318 포함), 스레드 저장 글, 트위터(@newrangx·@snvh318) 북마크, 텔레그램 '저장한 메시지' 중 링크가 있는 글.\n" +
+      "형식: data/ 아래 json으로 넣고 build 스크립트로 반영. 각 항목에 채널·제목·본문 첫 줄·주소·저장일·태그를 담고, 이미 있는 주소는 건너뛰어 중복을 만들지 말아 줘.";
+    if ($("refreshBtn")) $("refreshBtn").addEventListener("click", function () {
+      copyText(REFRESH_TEXT, "요청 문구를 복사했습니다. 피클 채팅에 붙여넣으세요.");
+    });
+
+    /* 읽은 글 보기 토글 */
+    function setShowRead(on) {
+      state.view.showRead = !!on;
+      state.view.limit = PAGE;
+      if (state.view.status === "read" && !on) state.view.status = "all";
+      savePref(); render();
+    }
+    if ($("showReadBtn")) $("showReadBtn").addEventListener("click", function () { setShowRead(!state.view.showRead); });
+    if ($("showReadChk")) $("showReadChk").addEventListener("change", function (e) { setShowRead(e.target.checked); });
+
+    /* 카드를 오른쪽에서 왼쪽으로 밀면 읽음 처리 */
+    (function swipeFeed() {
+      var host = $("feed");
+      var c = null, item = null, sx = 0, sy = 0, dx = 0, dy = 0, lock = null, dragging = false;
+      host.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        var cardEl = e.target.closest(".card");
+        if (!cardEl) return;
+        c = cardEl; item = state.items.find(function (x) { return x.id === c.dataset.id; });
+        if (!item) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        dx = dy = 0; lock = null; dragging = false;
+      }, { passive: true });
+      host.addEventListener("touchmove", function (e) {
+        if (!c) return;
+        dx = e.touches[0].clientX - sx;
+        dy = e.touches[0].clientY - sy;
+        if (lock === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+          lock = Math.abs(dx) > Math.abs(dy) * 1.5 ? "x" : "y";
+        }
+        if (lock !== "x" || dx > 0) return;
+        dragging = true;
+        var w = c.getBoundingClientRect().width || 320;
+        var d = Math.max(-w * 0.6, dx);
+        c.style.transform = "translateX(" + d + "px)";
+        c.style.transition = "none";
+        c.classList.toggle("swiping", Math.abs(dx) > w * 0.4);
+      }, { passive: true });
+      host.addEventListener("touchend", function () {
+        if (!c) return;
+        var elc = c, it = item, w = elc.getBoundingClientRect().width || 320;
+        var passed = dragging && Math.abs(dx) > Math.max(80, w * 0.4);
+        elc.style.transition = "transform .2s ease-out";
+        elc.style.transform = "";
+        elc.classList.remove("swiping");
+        c = null; item = null; dragging = false;
+        if (!passed) return;
+        if (navigator.vibrate) { try { navigator.vibrate(10); } catch (e) {} }
+        it.status = "read"; save(); render();
+        toast("읽음으로 넘겼습니다", function () { it.status = "unread"; save(); render(); }, 5000);
+      });
+    })();
     if ($("quickAddBtn")) $("quickAddBtn").addEventListener("click", function () {
       openDlg($("settingsDlg"));
       setTimeout(function () { $("addUrl").focus(); }, 60);
@@ -1256,7 +1319,7 @@
       if (!confirm("이 브라우저의 북마크 " + state.items.length + "건을 모두 지웁니다.\n백업하지 않았다면 되돌릴 수 없습니다. 계속할까요?")) return;
       var backup = state.items.slice();
       state.items = [];
-      state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+      state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE, showRead: false };
       $("search").value = ""; $("sortSel").value = "new";
       save(); render();
       $("settingsDlg").close();
@@ -1301,7 +1364,7 @@
     }
     $("addUrl").value = ""; $("addTitle").value = ""; $("addTags").value = "";
     $("pfBadge").textContent = "＋"; $("pfBadge").style.background = "var(--badge-other)";
-    state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+    state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE, showRead: false };
     $("search").value = ""; $("sortSel").value = "new";
     render();
     toast("담았습니다 · " + PLATFORM[res.item.platform].label);
@@ -1356,7 +1419,7 @@
     if (!add) return;
     if (text === add) text = "";
     var res = addItem({ url: add, title: title, body: text }, { update: true });
-    state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE };
+    state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE, showRead: false };
     save(); render();
     if (res.ok) toast("공유한 링크를 담았습니다 · " + PLATFORM[res.item.platform].label);
     else toast(res.reason);
@@ -1369,6 +1432,7 @@
   /* ---------------- boot ---------------- */
   function boot() {
     load();
+    migrateArchive();
     applyTheme();
     bind();
     setupMore();
