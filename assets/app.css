@@ -2,7 +2,7 @@
 
 /* ---------- tokens ---------- */
 :root{
-  --bg-canvas:#F2F4F6;
+  --bg-canvas:#F4F6F8;
   --bg-surface:#FFFFFF;
   --bg-surface-hover:#F9FAFB;
   --bg-subtle:#EEF1F4;
@@ -11,16 +11,16 @@
   --text-secondary:#4E5968;
   --text-tertiary:#8B95A1;
   --border-hairline:#E5E8EB;
-  --border-focus:#3182F6;
-  --accent:#3182F6;
+  --border-focus:#2563EB;
+  --accent:#2563EB;
   --accent-bg:rgba(49,130,246,.08);
-  --accent-strong:#1B64DA;
-  --badge-ig:#E1306C;
-  --badge-th:#101010;
-  --badge-x:#0F1419;
-  --badge-tg:#229ED9;
+  --accent-strong:#1D4ED8;
+  --badge-ig:#4E5968;
+  --badge-th:#4E5968;
+  --badge-x:#4E5968;
+  --badge-tg:#4E5968;
   --badge-other:#6B7684;
-  --fav:#F59E0B;
+  --fav:#2563EB;
   --danger:#F04452;
   --ok:#12B76A;
   --shadow-card:0 1px 2px rgba(0,0,0,.03);
@@ -51,7 +51,7 @@
   --badge-x:#E5E8EB;
   --badge-tg:#4FB8E8;
   --badge-other:#8B95A1;
-  --fav:#FBBF24;
+  --fav:#6BA6FF;
   --danger:#FF6B6B;
   --ok:#34D399;
   --shadow-card:none;
