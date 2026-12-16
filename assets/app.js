@@ -107,6 +107,12 @@
   }
 
   function save() {
+    var ok = saveLocal();
+    pushFlags();
+    return ok;
+  }
+
+  function saveLocal() {
     try {
       localStorage.setItem(LS_ITEMS, JSON.stringify(state.items));
       return true;
@@ -114,6 +120,83 @@
       toast("저장 공간이 가득 찼습니다. 설정에서 백업 후 오래된 항목을 정리하세요.", null, 6000);
       return false;
     }
+  }
+
+  /* ---------------- 폰·PC 동기화 (읽음·즐겨찾기·보드에서 해제) ----------------
+     항목마다 마지막 변경 시각을 남겨(bmhub.v1.flags) 두 기기 기록을 합친다. */
+  var SYNC_APP = "bookmark";
+  var LS_FLAGS = "bmhub.v1.flags";
+  var sync = null;
+  var flagsReady = false;
+
+  function loadFlags() {
+    try {
+      var v = JSON.parse(localStorage.getItem(LS_FLAGS) || "{}");
+      return v && typeof v === "object" ? v : {};
+    } catch (e) { return {}; }
+  }
+  function writeFlags(f) {
+    try { localStorage.setItem(LS_FLAGS, JSON.stringify(f)); } catch (e) {}
+  }
+
+  /* 현재 목록을 항목별 기록으로 바꾼다. 사라진 항목은 del(해제) 표시를 남긴다. */
+  function flagsFromItems(now) {
+    var flags = loadFlags();
+    var out = {};
+    state.items.forEach(function (x) {
+      if (!x || !x.id) return;
+      var prev = flags[x.id];
+      var st = x.status === "read" ? "read" : "unread";
+      var fav = x.fav ? 1 : 0;
+      if (prev && !prev.del && prev.st === st && (prev.fav ? 1 : 0) === fav) out[x.id] = prev;
+      else out[x.id] = { st: st, fav: fav, t: now || Date.now() };
+    });
+    Object.keys(flags).forEach(function (id) {
+      if (out[id]) return;
+      var prev = flags[id];
+      if (prev && !prev.del && now) out[id] = { st: prev.st, fav: prev.fav, t: now, del: 1 };
+      else out[id] = prev;
+    });
+    writeFlags(out);
+    return out;
+  }
+
+  function pushFlags() {
+    if (!sync || !flagsReady) return;
+    sync.put("flags", flagsFromItems(Date.now()));
+  }
+
+  function applyRemoteFlags(remote) {
+    if (!remote || typeof remote !== "object") return;
+    var flags = loadFlags();
+    var merged = {};
+    var changed = false;
+    Object.keys(remote).forEach(function (id) {
+      var r = remote[id] || {};
+      var l = flags[id];
+      var useRemote = !l || (Number(r.t) || 0) > (Number(l.t) || 0);
+      merged[id] = useRemote ? r : l;
+      if (!useRemote) return;
+      var idx = -1;
+      for (var i = 0; i < state.items.length; i++) { if (state.items[i] && state.items[i].id === id) { idx = i; break; } }
+      if (idx < 0) return;
+      if (r.del) { state.items.splice(idx, 1); changed = true; return; }
+      var item = state.items[idx];
+      var st = r.st === "read" ? "read" : "unread";
+      var fav = !!r.fav;
+      if (item.status !== st || !!item.fav !== fav) { item.status = st; item.fav = fav; changed = true; }
+    });
+    Object.keys(flags).forEach(function (id) { if (!merged[id]) merged[id] = flags[id]; });
+    writeFlags(merged);
+    if (changed) { saveLocal(); render(); }
+    if (sync && flagsReady && !DSync.sameJSON(merged, remote)) sync.put("flags", merged);
+  }
+
+  function initSync() {
+    if (!window.DSync) return;
+    sync = DSync.open(SYNC_APP);
+    sync.on(function (key, value) { if (key === "flags") applyRemoteFlags(value); });
+    sync.start();
   }
   function savePref() {
     try {
@@ -1433,10 +1516,13 @@
   function boot() {
     load();
     migrateArchive();
+    flagsFromItems(0);   /* 기존 읽음·즐겨찾기 기록을 시각 0으로 올려 서버 기록과 합친다 */
+    flagsReady = true;
     applyTheme();
     bind();
     setupMore();
     render();
+    initSync();
     syncLive(true);
     syncTelegram(true);
     syncX(true);
