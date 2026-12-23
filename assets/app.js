@@ -1,4 +1,4 @@
-/* 북마크 보드 — 단일 정적 앱. 데이터는 이 브라우저의 localStorage에만 저장됩니다. */
+/* 북마크 — 단일 정적 앱. 데이터는 이 브라우저의 localStorage에만 저장됩니다. */
 (function () {
   "use strict";
 
@@ -7,12 +7,12 @@
   var PAGE = 30;
   var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
   var LEGACY_SEED_SOURCE = "instagram-2026-11-22"; /* 11/22 노션에서 넘어온 옛 시드 표식 */
-  var LIVE_SYNC_SOURCE = "live-sync-2026-12-11.3"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
+  var LIVE_SYNC_SOURCE = "live-sync-2026-12-24"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
   /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
   var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
-  var TG_SYNC_SOURCE = "telegram-sync-2026-12-11.2"; /* 텔레그램 '저장한 메시지' 중 링크가 있는 글만 */
+  var TG_SYNC_SOURCE = "telegram-sync-2026-12-24"; /* 텔레그램 '저장한 메시지' 중 링크가 있는 글만 */
   var X_SYNC_SOURCE = "x-sync-2026-12-11"; /* X(@newrangx) '역사 > 북마크'에서 모은 북마크 */
-  var X318_SYNC_SOURCE = "x-snvh318-sync-2026-12-11"; /* X 두 번째 계정(@snvh318, 잠사당) 북마크 */
+  var X318_SYNC_SOURCE = "x-snvh318-sync-2026-12-24"; /* X 두 번째 계정(@snvh318, 잠사당) 북마크 */
   var IG318_SYNC_SOURCE = "ig-newr318-sync-2026-12-11"; /* 인스타 두 번째 계정(@newr318) '저장됨 > 모든 게시물' */
 
   var CATS = {
@@ -1337,7 +1337,7 @@
     $("settingsBtn").addEventListener("click", function () { openDlg($("settingsDlg")); });
 
     /* 지금 북마크 다시 가져오기 — 요청 문구를 복사한다. */
-    var REFRESH_TEXT = "[북마크 새로고침] 북마크 보드(bookmark-dashboard)에 지금 시점 기준으로 새 저장 글을 다시 모아 반영해 줘.\n" +
+    var REFRESH_TEXT = "[북마크 새로고침] 북마크(bookmark-dashboard)에 지금 시점 기준으로 새 저장 글을 다시 모아 반영해 줘.\n" +
       "대상: 인스타그램 저장됨(@newr318 포함), 스레드 저장 글, 트위터(@newrangx·@snvh318) 북마크, 텔레그램 '저장한 메시지' 중 링크가 있는 글.\n" +
       "형식: data/ 아래 json으로 넣고 build 스크립트로 반영. 각 항목에 채널·제목·본문 첫 줄·주소·저장일·태그를 담고, 이미 있는 주소는 건너뛰어 중복을 만들지 말아 줘.";
     if ($("refreshBtn")) $("refreshBtn").addEventListener("click", function () {

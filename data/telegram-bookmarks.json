@@ -1,13 +1,111 @@
 {
- "version": "telegram-sync-2026-12-11.2",
- "generatedAt": "2026-12-11T02:39:15+09:00",
+ "version": "telegram-sync-2026-12-24",
+ "generatedAt": "2026-12-24T01:25:00+09:00",
  "source": "web.telegram.org Saved Messages (텔레그램 저장한 메시지)",
  "cutoff": "2025-12-11",
  "counts": {
-  "telegram": 79,
-  "total": 79
+  "telegram": 86,
+  "total": 86
  },
  "items": [
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=757823",
+   "author": "내 저장글",
+   "title": "(뽐뿌) [카카오톡 선물하기] 메가커피 23% 메뉴 (다양/ 무료)",
+   "body": "",
+   "savedAt": "2026-12-21",
+   "createdAt": "2026-12-21T10:26:58+09:00",
+   "tags": [
+    "쇼핑·할인"
+   ],
+   "mid": "45422"
+  },
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "http://web.humoruniv.com/board/humor/read.html?number=1436863&table=pds",
+   "author": "내 저장글",
+   "title": "[웃대] 한국과는 조금 다른 일본의 자동차문화",
+   "body": "",
+   "savedAt": "2026-12-20",
+   "createdAt": "2026-12-20T12:59:13+09:00",
+   "tags": [
+    "커뮤니티·핫딜"
+   ],
+   "mid": "45417"
+  },
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "https://newrangx.github.io/math4/",
+   "author": "내 저장글",
+   "title": "별이와 수학 놀이터 — 3·4·5학년 수학",
+   "body": "초등 3·4·5학년 수학을 각도기·분수 피자·도형 퍼즐·자릿값 블록을 직접 만지며 익히는 놀이형 학습 사이트",
+   "savedAt": "2026-12-19",
+   "createdAt": "2026-12-19T22:18:39+09:00",
+   "tags": [
+    "업무·콘텐츠"
+   ],
+   "mid": "45414"
+  },
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "https://newrangx.github.io/",
+   "author": "내 저장글",
+   "title": "뉴랑 메인 허브",
+   "body": "뉴랑이 운영하는 사이트들을 한 화면에서 열고, 뒤로 가기 한 번으로 돌아오는 메인 허브.",
+   "savedAt": "2026-12-19",
+   "createdAt": "2026-12-19T06:57:09+09:00",
+   "tags": [
+    "업무·콘텐츠"
+   ],
+   "mid": "45410"
+  },
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "https://longblack.co/note/2185?ticket=NT2651118052a5c4ae19fd67899bf933212691",
+   "author": "내 저장글",
+   "title": "수학을 포기한 어른들에게 — 학교에서 배우지 못한, 인생에 수학이 필요한 이유",
+   "body": "",
+   "savedAt": "2026-12-18",
+   "createdAt": "2026-12-18T11:40:24+09:00",
+   "tags": [
+    "인생 문장·명언"
+   ],
+   "mid": "45406"
+  },
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "https://aagag.com/issue/?idx=1677244",
+   "author": "내 저장글",
+   "title": "여자 유튜버가 광주에서 두달간 먹은 것들",
+   "body": "",
+   "savedAt": "2026-12-15",
+   "createdAt": "2026-12-15T11:07:36+09:00",
+   "tags": [
+    "여행·공간·전시"
+   ],
+   "mid": "45384"
+  },
+  {
+   "source": "telegram-sync-2026-12-24",
+   "platform": "telegram",
+   "url": "https://longblack.co/note/2197",
+   "author": "내 저장글",
+   "title": "어떻게 원하는 것을 얻는가 — 아이 깨우기부터 연봉 논의까지, '협상'의 기술",
+   "body": "",
+   "savedAt": "2026-12-13",
+   "createdAt": "2026-12-13T06:58:04+09:00",
+   "tags": [
+    "인생 문장·명언"
+   ],
+   "mid": "45367"
+  },
   {
    "source": "telegram-sync-2026-12-11.2",
    "platform": "telegram",
@@ -1126,5 +1224,5 @@
    "mid": "41999"
   }
  ],
- "note": "링크가 있는 저장 메시지만 담았습니다. 순수 텍스트 메모 29건은 사용자 지시(2026-12-11)로 제외했습니다."
+ "note": "링크가 있는 저장 메시지만 담습니다(순수 텍스트 메모 제외). 2026-12-24 재수집: 2026-12-11 이후 새 저장 메시지 중 링크 7건 추가. 제외: X 링크 2건(12-11 22:26 robjama, 22:33 xmentalactivity — @snvh318 X 북마크와 같은 링크라 중복 제외), 같은 newrangx.github.io 재저장 1건(12-21 11:11) 중복, Adobe Acrobat 문서 공유 알림 1건(12-21 12:26, 경력PT PDF 공유 링크 — 북마크가 아닌 파일 공유), 뽐뿌 링크 1건(12-12 14:50 조이텔 — 보드가 쿼리를 무시해 같은 경로인 12-21 메가커피 링크와 중복 판정되므로 최신 1건만 유지)."
 }

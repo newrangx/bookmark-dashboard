@@ -1,4 +1,4 @@
-# 북마크 보드 (Bookmark Board)
+# 북마크 (Bookmark Board)
 
 인스타그램 저장 · 스레드 · X 북마크를 위젯 카드로 한 화면에서 읽고 정리하는 개인 대시보드.
 서버가 없는 정적 웹앱(HTML/CSS/JS)이며, 데이터는 브라우저 `localStorage`에만 저장됩니다.

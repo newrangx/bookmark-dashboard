@@ -1,14 +1,171 @@
 {
- "version": "live-sync-2026-12-11.3",
- "generatedAt": "2026-12-11T02:40:00+09:00",
- "source": "threads.com/saved + instagram.com/newrangx/saved/all-posts (2026-12-11 02:10~02:35 KST)",
+ "version": "live-sync-2026-12-24",
+ "generatedAt": "2026-12-24T01:25:00+09:00",
+ "source": "threads.com/saved + instagram.com/newrangx/saved/all-posts (2026-12-24 01:10~01:25 KST, 2026-12-11 수집분 이후 신규 저장글)",
  "cutoff": "2025-12-11",
  "counts": {
-  "threads": 10,
-  "instagram": 50,
-  "total": 60
+  "threads": 14,
+  "instagram": 57,
+  "total": 71
  },
  "items": [
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "threads",
+   "url": "https://www.threads.com/@curator.danbi/post/DhOGFxtIOBM",
+   "author": "@curator.danbi",
+   "title": "[속보] 드디어! 구글 안티그래비티 모바일 앱이 정식 출시",
+   "body": "[속보] 드디어! 구글 안티그래비티 모바일 앱이 정식 출시\n폰에서 AI 에이전트를 바로 지휘할 수 있음\n1. 핵심 2종: 노트북 꺼도 돌아가는 클라우드 Remote Agents와 내 PC·CLI를 조작하는 Remote Control 지원\n2. 실사용: 같은 계정 로그인 후 QR 연결하면 실행 중인 PC 세션이 폰에 실시간 동기화되고 중간 지시도 가능\n3. 승인·무료: 터미널 명령을 잠금화면 Allow/Deny로 승인하며 무료 플랜도 두 기능 모두 사용 가능\n4. 주의점: 클라우드 기본 권한이 Turbo(무승인 실행)라 중요 레포는 Request Review로 바꿔 두는 게 안전\n컴퓨터/노트북 앞에 붙어 있지 않아도 폰으로 코딩 쌉가능!!",
+   "savedAt": "",
+   "createdAt": "2026-12-21T18:13:17.000Z",
+   "image": "thumbs/DhOGFxtIOBM.jpg",
+   "tags": [
+    "AI·테크·앱"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "threads",
+   "url": "https://www.threads.com/@misik.log_ee/post/DhPUZ7pk7wm",
+   "author": "@misik.log_ee",
+   "title": "제미나이 학생혜택 이제는",
+   "body": "제미나이 학생혜택 이제는\n톡학생증 이런거 안된다고 보면됩니다.\n무료로 하실생각 접어두시고 하고싶으신분은 위더스원격평생교육원 강좌 9700원짜리 있습니다\n그거 신청하시고 교육비납입영수증 제출하시면 됩니다. 전 톡학생증 , 막학기 납부영수증 싹다 거절당하고 드디어 성공했네요.\n9700원내고 제미나이 프로 1년 , 매년 연장가능한데 안하시게요?",
+   "savedAt": "",
+   "createdAt": "2026-12-22T05:37:37.000Z",
+   "image": "thumbs/DhPUZ7pk7wm.jpg",
+   "tags": [
+    "AI·테크·앱"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "threads",
+   "url": "https://www.threads.com/@buildnwrite/post/DhNoxxZkdt6",
+   "author": "@buildnwrite",
+   "title": "gemini 쓰시는분들 Goole Developer Program 가셔서 API 크레딧 받으세요",
+   "body": "gemini 쓰시는분들 Goole Developer Program 가셔서 API 크레딧 받으세요\n저 13만원 찾음 ㅋㅋ",
+   "savedAt": "",
+   "createdAt": "2026-12-21T13:57:09.000Z",
+   "image": "thumbs/DhNoxxZkdt6.jpg",
+   "tags": [
+    "AI·테크·앱"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "threads",
+   "url": "https://www.threads.com/@ys_dunkel/post/Dg8rQ9DEr2c",
+   "author": "@ys_dunkel",
+   "title": "나의 뮤즈 활용법 2탄",
+   "body": "나의 뮤즈 활용법 2탄\n그동안 매달 유료로 사용하던 키워드 대량 조회 프로그램\n뮤즈에게 만들어 달라고 해서 이제 무료로 사용 중🤭🤭",
+   "savedAt": "",
+   "createdAt": "2026-12-14T23:51:48.000Z",
+   "image": "thumbs/Dg8rQ9DEr2c.jpg",
+   "tags": [
+    "AI·테크·앱"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DdnWz-sEbt2/",
+   "author": "@tamaken_design",
+   "title": "【Photoshop】ホログラム風のキラキラ加工",
+   "body": "【Photoshop】ホログラム風のキラキラ加工\n#photoshop #デザイン #design #adobephotoshop #デザイン制作",
+   "savedAt": "",
+   "createdAt": "2026-09-23T03:34:53.000Z",
+   "image": "thumbs/DdnWz-sEbt2.jpg",
+   "tags": [
+    "툴 튜토리얼",
+    "디자인 레퍼런스"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DbQhqqOtP3C/",
+   "author": "@bill_clifferd",
+   "title": "One life, many stories",
+   "body": "One life, many stories",
+   "savedAt": "",
+   "createdAt": "2026-07-26T15:41:03.000Z",
+   "image": "thumbs/DbQhqqOtP3C.jpg",
+   "tags": [
+    "디자인 레퍼런스"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DchjX7ZTCtL/",
+   "author": "@sumlilthings",
+   "title": "make double-sided trading cards with me 💌✨",
+   "body": "make double-sided trading cards with me 💌✨\n\ni finally upgraded the backs of our trading cards so now it’s takes less time to make them at home! i still print & cut all of the front artwork myself because i love being able to choose different finishes depending on each month’s creature. this month’s pangolin trading card has a broken glass holographic finish, which i think matches their overlapping scales perfectly! 🥺✨\n\n💌 September mail club sign-ups opens September 1st and as always, shipping is FREE for both USA and International! 🌎💕 \n\nPS: did you miss one of our previous mail club creatures? 👀 i’ll also be adding mail club archives to the shop starting september 1st, so you’ll be able to grab past months you missed! 💌✨\n\nWhat is the Lil’ Creatures Courier? 🤔\nEvery 2 months, Lil & Nohnoh travel to a new destination to discover an amazing animal from around the world. Each Mail Club is packed with exclusive stationery, original artwork, and educational facts that make learning about wildlife fun!\n\nThis month’s adventure includes:\n✨ Story letter from Lil & Nohnoh\n✨ Nohnoh’s Field Notes postcard\n✨ Exclusive vinyl sticker sheet\n✨ 2 vinyl stickers\n✨ Collectible trading card sticker\n✨ Stamp sticker\n✨ Bonus goodie 👀\n\n🏷️ art business, day in the life, small business, snail mail, trading cards, mail club, handmade, diy, stationery, wildlife #snailmailclub #tradingcards #handmadewithlove #mailclub #snailmail",
+   "savedAt": "",
+   "createdAt": "2026-08-27T01:02:52.000Z",
+   "image": "thumbs/DchjX7ZTCtL.jpg",
+   "tags": [
+    "생활·DIY·문구"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DZhsEwaEwLI/",
+   "author": "@sen.studio2019",
+   "title": "🫶🏿🫶🏿🫶🏿",
+   "body": "🫶🏿🫶🏿🫶🏿",
+   "savedAt": "",
+   "createdAt": "2026-06-13T12:39:39.000Z",
+   "image": "thumbs/DZhsEwaEwLI.jpg",
+   "tags": [
+    "인쇄·제작 실무",
+    "디자인 레퍼런스"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DaHKoUzTheZ/",
+   "author": "@mawinpay",
+   "title": "가장 먼저 99% 프로필 링크를 확인하세요",
+   "body": "가장 먼저 99% 프로필 링크를 확인하세요\n제품 판매와 수익창출을 위해 sns를 이용하고 있다면\n쇼핑몰 링크를 모두 변환 해야 합니다\n고객유입 과 전환율이 10배는 차이납니다.\n\n-네이버 원본 링크\nm.smartstore.naver.com/스토어명/products/123456789\n\n-디파인링크 변환 링크\ndefine.link/상품명\n\n원본 링크는\n인스타나 스레드 안에서 열릴닙니다 . 자체적으로 연결된 링크는\n 크롬이나 네이버, 사파리에 저장된 \n로그인정보가 없어서 고객은 다시 로그인해야 합니다.(불편)\n\n그 순간 이탈합니다. 피로해집니다.\n\n하지만 디파인링크로 변환한 링크는 \n프로필에서 누르는 순간\n고객 휴대폰에 맞는 크롬이나 네이버 사파리로 \n자동 연동되어서 로그인정보를 입력할 필요 없이\n 바로 결재창으로 유입됩니다.\n\n링크는 주소가 아니라\n구매까지 가는 길입니다.\n\n매출이 없다면\n콘텐츠만 보지 말고 고객이 들어오는 입구\n링크 흐름부터 확인하세요.\n\n더욱 자세한 내용이 궁금하신 분은\n프로필 링크를 확인 하세요",
+   "savedAt": "",
+   "createdAt": "2026-06-28T01:58:39.000Z",
+   "image": "thumbs/DaHKoUzTheZ.jpg",
+   "tags": [
+    "마케팅·비즈니스"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DYkLKGhk8QB/",
+   "author": "@u_dang9",
+   "title": "Ai로 제품 광고 이미지 만드는 방법!",
+   "body": "Ai로 제품 광고 이미지 만드는 방법! \n\n팔로우 하고 댓글에 [얌] 남겨주세요 \n\n사용했던 프롬프트 알려드릴게요!! \n\n#ai #ai이미지 #higgsfield #나노바나나 #프롬프트",
+   "savedAt": "",
+   "createdAt": "2026-05-20T15:18:21.000Z",
+   "image": "thumbs/DYkLKGhk8QB.jpg",
+   "tags": [
+    "AI·테크·앱",
+    "툴 튜토리얼"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-24",
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DXJ4swHljMu/",
+   "author": "@__reeltrigger",
+   "title": "💥댓글에 [정리] 남겨주시면 콘텐츠에 활용할 수 있는 후킹 문구 템플릿 + 프롬프트 보내드릴게요",
+   "body": "💥댓글에 [정리] 남겨주시면 콘텐츠에 활용할 수 있는 후킹 문구 템플릿 + 프롬프트 보내드릴게요\n\n📲 더 많은 콘텐츠 꿀팁은 @__reeltrigger 를 팔로우하세요!",
+   "savedAt": "",
+   "createdAt": "2026-04-15T13:45:26.000Z",
+   "image": "thumbs/DXJ4swHljMu.jpg",
+   "tags": [
+    "마케팅·비즈니스"
+   ]
+  },
   {
    "source": "live-sync-2026-12-11",
    "platform": "threads",
@@ -876,5 +1033,6 @@
     "마케팅·비즈니스"
    ]
   }
- ]
+ ],
+ "note": "2026-12-24 재수집: 인스타 newrangx 저장됨 신규 7건(게시일 2026-04-15~2026-09-23, 이전 50건 뒤에 저장된 글) + 스레드 저장됨 신규 4건 추가. 기존 60건은 그대로. 최근 1년(2025-12-11 이후) 기준."
 }
