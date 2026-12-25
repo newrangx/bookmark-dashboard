@@ -13,6 +13,7 @@
   var TG_SYNC_SOURCE = "telegram-sync-2026-12-24"; /* 텔레그램 '저장한 메시지' 중 링크가 있는 글만 */
   var X_SYNC_SOURCE = "x-sync-2026-12-11"; /* X(@newrangx) '역사 > 북마크'에서 모은 북마크 */
   var X318_SYNC_SOURCE = "x-snvh318-sync-2026-12-24"; /* X 두 번째 계정(@snvh318, 잠사당) 북마크 */
+  var XOKNEWR_SYNC_SOURCE = "x-oknewr-sync-2026-12-25"; /* X 계정 @oknewr(잠사당, 구 @snvh318) 북마크 2026-12-25 수집분 */
   var IG318_SYNC_SOURCE = "ig-newr318-sync-2026-12-11"; /* 인스타 두 번째 계정(@newr318) '저장됨 > 모든 게시물' */
 
   var CATS = {
@@ -1002,6 +1003,48 @@
       .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
   }
 
+  /* ---------------- x oknewr sync ---------------- */
+  /* data/x-oknewr-bookmarks.json 을 버전당 한 번만 보드에 병합합니다.
+     X 계정(@oknewr, 잠사당 — 구 @snvh318)의 북마크 전량(19건, 컷오프 없음)입니다.
+     2026-12-24에 @snvh318 이름으로 모은 17건이 이미 보드에 있으면 URL이 같은 항목은 건너뛰고 새 글 2건만 추가합니다. */
+  function syncXOknewr(showToast) {
+    return fetch("data/x-oknewr-bookmarks.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("xok " + r.status); return r.json(); })
+      .then(function (data) {
+        var version = (data && data.version) || XOKNEWR_SYNC_SOURCE;
+        if (!pref.syncedVersions || typeof pref.syncedVersions !== "object") pref.syncedVersions = {};
+        if (pref.syncedVersions[version]) return null;
+        var rows = (data && Array.isArray(data.items)) ? data.items : [];
+        var added = 0, updated = 0, skipped = 0;
+        rows.slice().reverse().forEach(function (r) {
+          if (!r || !r.url) return;
+          var key = normalizeUrl(r.url);
+          var dup = state.items.find(function (x) { return normalizeUrl(x.url) === key; });
+          /* 사용자가 직접 담은 항목과 다른 수집기(예: x-snvh318-sync)가 넣은 항목은 건드리지 않고, 이 수집기가 넣은 항목만 갱신합니다. */
+          if (dup && String(dup.source || "").indexOf("x-oknewr-sync-") !== 0) { skipped++; return; }
+          var res = addItem({
+            url: r.url,
+            platform: "x",
+            author: r.author || "",
+            title: r.title || "",
+            body: r.body || "",
+            tags: r.tags || [],
+            createdAt: r.createdAt || null,
+            thumb: r.thumb || "",
+            source: XOKNEWR_SYNC_SOURCE
+          }, { silent: true, update: !!dup });
+          if (res.ok) { if (res.updated) updated++; else added++; }
+        });
+        pref.syncedVersions[version] = new Date().toISOString();
+        savePref(); save(); render();
+        if ((added || updated) && showToast) {
+          toast("X @oknewr 북마크 " + (added + updated) + "건을 보드에 반영했습니다");
+        }
+        return { added: added, updated: updated, skipped: skipped };
+      })
+      .catch(function () { /* 파일이 없거나 오프라인이면 조용히 넘어갑니다 */ });
+  }
+
   /* ---------------- instagram newr318 sync ---------------- */
   /* data/ig-newr318-bookmarks.json 을 버전당 한 번만 보드에 병합합니다.
      인스타 두 번째 계정(@newr318)의 '저장됨 > 모든 게시물'에서 게시일 2025-12-11 이후 글만 모은 목록입니다. */
@@ -1529,6 +1572,7 @@
     syncTelegram(true);
     syncX(true);
     syncXSnvh318(true);
+    syncXOknewr(true);
     syncIgNewr318(true);
     handleParams();
     if ("serviceWorker" in navigator && location.protocol === "https:") {
