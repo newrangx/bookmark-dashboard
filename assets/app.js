@@ -140,7 +140,17 @@
     try { localStorage.setItem(LS_FLAGS, JSON.stringify(f)); } catch (e) {}
   }
 
-  /* 현재 목록을 항목별 기록으로 바꾼다. 사라진 항목은 del(해제) 표시를 남긴다. */
+  /* 같은 ms 안에 두 번 바뀌어도 나중 기록이 이기도록 시각을 단조 증가시킨다. */
+  function nextT(prev, now) {
+    var t = Number(now) || Date.now();
+    var p = prev ? (Number(prev.t) || 0) : 0;
+    return p && t <= p ? p + 1 : t;
+  }
+
+  /* 현재 이 기기의 목록에서 항목별 기록을 만든다.
+     목록에 없는 id 는 기록을 그대로 둘 뿐 del(해제)로 바꾸지 않는다.
+     기기 localStorage 가 비었거나 일부만 있어도 보드에 없는 항목을 해제로 전파하지 않기 위해서다.
+     del:1 은 사용자가 이 기기에서 '보드에서 해제'를 누른 항목에만 markDeleted() 로 붙는다. */
   function flagsFromItems(now) {
     var flags = loadFlags();
     var out = {};
@@ -150,16 +160,28 @@
       var st = x.status === "read" ? "read" : "unread";
       var fav = x.fav ? 1 : 0;
       if (prev && !prev.del && prev.st === st && (prev.fav ? 1 : 0) === fav) out[x.id] = prev;
-      else out[x.id] = { st: st, fav: fav, t: now || Date.now() };
+      else out[x.id] = { st: st, fav: fav, t: nextT(prev, now) };
     });
     Object.keys(flags).forEach(function (id) {
       if (out[id]) return;
-      var prev = flags[id];
-      if (prev && !prev.del && now) out[id] = { st: prev.st, fav: prev.fav, t: now, del: 1 };
-      else out[id] = prev;
+      out[id] = flags[id];
     });
     writeFlags(out);
     return out;
+  }
+
+  /* 사용자가 이 기기에서 '보드에서 해제'한 항목에만 남기는 해제 기록. */
+  function markDeleted(item, now) {
+    if (!item || !item.id) return;
+    var flags = loadFlags();
+    var prev = flags[item.id];
+    flags[item.id] = {
+      st: item.status === "read" ? "read" : "unread",
+      fav: item.fav ? 1 : 0,
+      t: nextT(prev, now),
+      del: 1
+    };
+    writeFlags(flags);
   }
 
   function pushFlags() {
@@ -601,10 +623,11 @@
     var idx = state.items.indexOf(item);
     if (idx === -1) return;
     state.items.splice(idx, 1);
+    markDeleted(item);   /* 이 기기에서 사용자가 직접 해제한 항목만 del 기록을 남긴다 */
     save(); render();
     toast("보드에서 해제했습니다 · 인스타그램 원본 저장은 그대로", function () {
       state.items.splice(idx, 0, item);
-      save(); render();
+      save(); render();   /* 되돌리기: flagsFromItems 가 del 을 지우고 읽음·즐겨찾기 그대로 다시 올린다 */
     }, 6000);
   }
 
@@ -1447,6 +1470,7 @@
       if (!confirm("이 브라우저의 북마크 " + state.items.length + "건을 모두 지웁니다.\n백업하지 않았다면 되돌릴 수 없습니다. 계속할까요?")) return;
       var backup = state.items.slice();
       state.items = [];
+      /* 이 브라우저만 비운다. 서버의 해제(del) 기록은 건드리지 않는다. */
       state.view = { platform: "all", status: "all", tag: null, q: "", sort: "new", limit: PAGE, showRead: false };
       $("search").value = ""; $("sortSel").value = "new";
       save(); render();
