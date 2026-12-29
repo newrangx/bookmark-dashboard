@@ -1,13 +1,72 @@
 {
- "version": "telegram-sync-2026-12-24",
- "generatedAt": "2026-12-24T01:25:00+09:00",
+ "version": "telegram-sync-2026-12-30",
+ "generatedAt": "2026-12-30T00:50:00+09:00",
  "source": "web.telegram.org Saved Messages (텔레그램 저장한 메시지)",
  "cutoff": "2025-12-11",
  "counts": {
-  "telegram": 86,
-  "total": 86
+  "telegram": 90,
+  "total": 90
  },
  "items": [
+  {
+   "source": "telegram-sync-2026-12-30",
+   "platform": "telegram",
+   "url": "https://www.clien.net/service/board/lecture/19315544",
+   "author": "내 저장글",
+   "title": "AI와 3D 게임 맵을 만드는 순서, 그리고 16개를 40시간에 만든 방법",
+   "body": "",
+   "savedAt": "2026-12-29",
+   "createdAt": "2026-12-29T09:36:27+09:00",
+   "tags": [
+    "커뮤니티·핫딜",
+    "AI·테크·앱"
+   ],
+   "mid": "45479"
+  },
+  {
+   "source": "telegram-sync-2026-12-30",
+   "platform": "telegram",
+   "url": "https://www.clien.net/service/board/lecture/19315464",
+   "author": "내 저장글",
+   "title": "ChatGPT 비지니스 1개월 무료 프로모션 안내",
+   "body": "",
+   "savedAt": "2026-12-29",
+   "createdAt": "2026-12-29T09:35:19+09:00",
+   "tags": [
+    "커뮤니티·핫딜",
+    "AI·테크·앱"
+   ],
+   "mid": "45478"
+  },
+  {
+   "source": "telegram-sync-2026-12-30",
+   "platform": "telegram",
+   "url": "https://app.forceteller.com/item/4318",
+   "author": "내 저장글",
+   "title": "2027년 무료 운세 사이트 6곳 — 포스텔러·사주거리·데이사주·도깨비타로·사자사주·신한라이프",
+   "body": "포스텔러 — 총평, 조언, 기회를 잘 설명해줌. 27년 운세 외에도 많음\n사주거리 — 총운, 재물운, 관계운, 건강운 항목별로 자세하게 나와서 좋았음. 27년도 조언까지 한 번에 쭉 보기 좋음\n데이사주 — 디자인이 이쁘고 월별 운세도 클릭해서 볼 수 있음\n도깨비타로 — 꽤 자세히 나와서 좋고 절기 기준으로 흐름을 짚어줌\n사자사주 — 일러스트 귀엽고 운의 흐름이 그래프로 나와서 좋음\n신한라이프 — 여긴 너무 유명하니까 안 넣으려다 빼기도 이상해서 맨 마지막에 넣음",
+   "savedAt": "2026-12-27",
+   "createdAt": "2026-12-27T23:22:02+09:00",
+   "tags": [
+    "저장 링크"
+   ],
+   "mid": "45473"
+  },
+  {
+   "source": "telegram-sync-2026-12-30",
+   "platform": "telegram",
+   "url": "https://www.instagram.com/p/DhP_EYTk4fZ/",
+   "author": "내 저장글",
+   "title": "맘껏 붙이고 알리세요 「부착환영」 — 스튜디오 와이낫",
+   "body": "맘껏 붙이고 알리세요\n\n「 부착환영 」\n\n🔗 링크는 프로필에\n💭 @studio.whynot\n\n*태그는 20개 제한이 있길래 20분을 꽉 채워봤습니다(놀라셨다면 죄송해요!)",
+   "savedAt": "2026-12-27",
+   "createdAt": "2026-12-27T15:45:25+09:00",
+   "tags": [
+    "디자인 레퍼런스",
+    "마케팅·비즈니스"
+   ],
+   "mid": "45471"
+  },
   {
    "source": "telegram-sync-2026-12-24",
    "platform": "telegram",
@@ -1224,5 +1283,5 @@
    "mid": "41999"
   }
  ],
- "note": "링크가 있는 저장 메시지만 담습니다(순수 텍스트 메모 제외). 2026-12-24 재수집: 2026-12-11 이후 새 저장 메시지 중 링크 7건 추가. 제외: X 링크 2건(12-11 22:26 robjama, 22:33 xmentalactivity — @snvh318 X 북마크와 같은 링크라 중복 제외), 같은 newrangx.github.io 재저장 1건(12-21 11:11) 중복, Adobe Acrobat 문서 공유 알림 1건(12-21 12:26, 경력PT PDF 공유 링크 — 북마크가 아닌 파일 공유), 뽐뿌 링크 1건(12-12 14:50 조이텔 — 보드가 쿼리를 무시해 같은 경로인 12-21 메가커피 링크와 중복 판정되므로 최신 1건만 유지)."
+ "note": "링크가 있는 저장 메시지만 담습니다(순수 텍스트 메모 제외). 2026-12-30 재수집: 12-24 이후 새 저장 메시지 중 링크 4건 추가 — 클리앙 2건(12-29 ChatGPT 비지니스 1개월 무료 프로모션, AI와 3D 게임 맵), 2027 무료 운세 사이트 6곳 모음 1건(12-27), 인스타 공유 게시물 1건(12-27, studio.whynot '부착환영'). 제외: 사진·PDF 첨부/문서 공유(12-21 45423~45436), 같은 newrangx.github.io 재저장 1건(45434 중복)."
 }

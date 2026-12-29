@@ -7,13 +7,13 @@
   var PAGE = 30;
   var PRELOAD_MARGIN = 600; /* 이 거리 안으로 하단 센티넬이 들어오면 다음 묶음을 미리 잇습니다 */
   var LEGACY_SEED_SOURCE = "instagram-2026-11-22"; /* 11/22 노션에서 넘어온 옛 시드 표식 */
-  var LIVE_SYNC_SOURCE = "live-sync-2026-12-24"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
+  var LIVE_SYNC_SOURCE = "live-sync-2026-12-30"; /* 스레드·인스타에서 직접 긁어온 최신 저장글 */
   /* 앞서 배포된 수집본은 스레드 추천 피드가 섞여 있어 보드에서 걷어냅니다. */
   var PURGED_SYNC_SOURCES = ["live-sync-2026-12-11", "live-sync-2026-12-11.1"];
-  var TG_SYNC_SOURCE = "telegram-sync-2026-12-24"; /* 텔레그램 '저장한 메시지' 중 링크가 있는 글만 */
+  var TG_SYNC_SOURCE = "telegram-sync-2026-12-30"; /* 텔레그램 '저장한 메시지' 중 링크가 있는 글만 */
   var X_SYNC_SOURCE = "x-sync-2026-12-11"; /* X(@newrangx) '역사 > 북마크'에서 모은 북마크 */
   var X318_SYNC_SOURCE = "x-snvh318-sync-2026-12-24"; /* X 두 번째 계정(@snvh318, 잠사당) 북마크 */
-  var XOKNEWR_SYNC_SOURCE = "x-oknewr-sync-2026-12-25"; /* X 계정 @oknewr(잠사당, 구 @snvh318) 북마크 2026-12-25 수집분 */
+  var XOKNEWR_SYNC_SOURCE = "x-oknewr-sync-2026-12-30"; /* X 계정 @oknewr(잠사당, 구 @snvh318) 북마크 2026-12-30 수집분 */
   var IG318_SYNC_SOURCE = "ig-newr318-sync-2026-12-11"; /* 인스타 두 번째 계정(@newr318) '저장됨 > 모든 게시물' */
 
   var CATS = {

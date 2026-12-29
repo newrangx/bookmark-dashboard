@@ -1,14 +1,59 @@
 {
- "version": "live-sync-2026-12-24",
- "generatedAt": "2026-12-24T01:25:00+09:00",
+ "version": "live-sync-2026-12-30",
+ "generatedAt": "2026-12-30T00:50:00+09:00",
  "source": "threads.com/saved + instagram.com/newrangx/saved/all-posts (2026-12-24 01:10~01:25 KST, 2026-12-11 수집분 이후 신규 저장글)",
  "cutoff": "2025-12-11",
  "counts": {
-  "threads": 14,
+  "threads": 17,
   "instagram": 57,
-  "total": 71
+  "total": 74
  },
  "items": [
+  {
+   "source": "live-sync-2026-12-30",
+   "platform": "threads",
+   "url": "https://www.threads.com/@it_doseon/post/Dg4WmhpgDGl",
+   "author": "@it_doseon",
+   "title": "뮤즈(muse) 협력사 9곳·인스타그램 연동 예시 프롬프트 모음",
+   "body": "뮤즈(muse)에게 \n✔️ 뮤즈가 협력한 곳\n11번가, 마이리얼트립, 무신사/29CM, 쏘카, 요기요, 지니뮤직, CJ온스타일, CJ올리브영, G마켓 \n이용할 수 있게 예시 프롬프트 만들어 달라고 했어요\n\n\"올리브영 세일 품목 중에 수강생들한테 추천할 만한 생활용품 골라줘\"\n\"요기요에서 오늘 저녁 배달비 무료인 곳, 한식 위주로 추천해줘.\"\n\"지니뮤직으로 아침 산책 플레이리스트 만들어줘. 잔잔한 곡 20개.\"\n\n✔️ 뮤즈와 인스타그램 연동\n\"내 인스타그램 지난 30일 릴스 분석해줘. 조회수 높은 순으로, 왜 잘됐는지까지.\"\n\"오늘 만든 카드 뉴스 인스타 캐러셀로 올릴 캡션 써줘. 해시태그까지\n\n💁‍♀️컴퓨터로 사용하시는 분은 뮤즈 확장프로그램 설치해서 쓰세요!\n\n뮤즈가 알려줬어요 \n\"참고로, 크롬 확장 프로그램을 깔면 내가 크롬으로 웹사이트를 쓸 수 있어서 이런 작업 이 덜 막혀. 확장 프로그램이 많으면 느려질 수 있으니 필요할 때만 켜는 것도 방법이야.\"\n\n👇아래 주소",
+   "savedAt": "",
+   "createdAt": "2026-12-13T07:34:17.000Z",
+   "image": "thumbs/Dg4WmhpgDGl.jpg",
+   "tags": [
+    "AI·테크·앱",
+    "툴 튜토리얼"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-30",
+   "platform": "threads",
+   "url": "https://www.threads.com/@busu.ing/post/Dg6VLRIAudw",
+   "author": "@busu.ing",
+   "title": "1인 사업 웹사이트·랜딩페이지는 Prestige UI로 (AI에게 맡기는 UI 라이브러리)",
+   "body": "1인 사업하는 사람들 \n웹사이트, 랜딩페이지 만들때 AI한테 다 시킬거면 Prestige UI 써라\nnpx 설치라서 AI한테 이거 써라고 하면 바로 쓸 수 있음\n마그네틱 버튼, 빛 반사 버튼, 스태킹 카드, 히어로, 가격표, 벤토 그리드, AI 채팅 UI\n필요한거 말만하고 뭐가 필요한건지 몰라도 AI한테 알아서 다 만들라고 해보셈",
+   "savedAt": "",
+   "createdAt": "2026-12-14T02:00:18.000Z",
+   "image": "",
+   "tags": [
+    "AI·테크·앱",
+    "디자인 레퍼런스"
+   ]
+  },
+  {
+   "source": "live-sync-2026-12-30",
+   "platform": "threads",
+   "url": "https://www.threads.com/@sapjil.mole/post/Dg0vyUbE5UD",
+   "author": "@sapjil.mole",
+   "title": "뮤즈에 ffmpeg-skill 붙이면 41가지 영상 편집이 한 번에",
+   "body": "뮤즈로 영상 뽑고\n아직도 캡컷 켜는 사람?\n당장 이 스킬 붙이셈\n\nffmpeg-skill 하나만 넣어두면\n결제나 API 키 없이 내 컴에서\n41가지 영상 편집이 바로 돌아감\n\n숨 쉬는 구간 자동 컷부터\n9:16 세로 변환, 자막 굽기\n릴스 규격 내보내기까지 한 방임\n\n뮤즈로 영상 만든다면 저장해 두고 써봐",
+   "savedAt": "",
+   "createdAt": "2026-12-11T21:57:23.000Z",
+   "image": "thumbs/Dg0vyUbE5UD.jpg",
+   "tags": [
+    "AI·테크·앱",
+    "툴 튜토리얼"
+   ]
+  },
   {
    "source": "live-sync-2026-12-24",
    "platform": "threads",
@@ -1034,5 +1079,5 @@
    ]
   }
  ],
- "note": "2026-12-24 재수집: 인스타 newrangx 저장됨 신규 7건(게시일 2026-04-15~2026-09-23, 이전 50건 뒤에 저장된 글) + 스레드 저장됨 신규 4건 추가. 기존 60건은 그대로. 최근 1년(2025-12-11 이후) 기준."
+ "note": "2026-12-30 재수집: 스레드 저장됨 신규 3건(it_doseon Dg4WmhpgDGl, busu.ing Dg6VLRIAudw, sapjil.mole Dg0vyUbE5UD) 추가·기존 71건(스레드 14·인스타 57)은 그대로. 인스타 newrangx 저장됨은 2026-12-24 정리 후 남은 20건 그대로(신규 0). 스레드 저장됨 페이지 상단부터 끝까지 확인(현재 저장 8건: 기존 5 + 신규 3). 최근 1년(2025-12-11 이후) 기준."
 }
